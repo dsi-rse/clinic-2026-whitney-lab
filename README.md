@@ -122,7 +122,11 @@ right label and still quote the wrong place, which is worth a look.
 | Span | `any_hit` | Did the model quote any place the person marked? | A quote overlaps at least one marked span: yes or no | `metrics.py` |
 | Span | `all_hit` | Did it quote every place the person marked? | Quotes overlap every marked span: yes or no | `metrics.py` |
 | Span | `hit_rate` | How many of the marked places did it quote? | Marked spans quoted divided by all marked spans | `metrics.py` |
-| Span | `mean_coverage` | How much of each marked stretch do the quotes cover? | Shared length divided by the marked span's length, averaged | `metrics.py` |
+| Span | `mean_coverage` | How much of each marked stretch do the quotes cover? | Shared length divided by the marked span's length, averaged; every marked span counts equally | `metrics.py` |
+| Span | `char_coverage` | How much of all the marked text do the quotes cover? | Marked characters covered divided by all marked characters; a long span counts for more | `metrics.py` |
+| Span | `precision` | How much of what the model quoted was useful? | Quoted characters inside a marked span divided by all quoted characters; overlapping quotes counted once | `metrics.py` |
+| Span | `mean_span_precision` | The same, with every quote counting equally | The useful share of each quote, averaged over quotes | `metrics.py` |
+| Span | `quoted_chars`, `n_pred` | How much did the model quote? | Characters quoted (overlaps once) and number of quotes. `quote_stats` gives them without an annotation | `metrics.py` |
 | Confidence | Reward or penalty | Was the model sure when it was right, and unsure when it was wrong? | Confident and right scores most; confident and wrong scores least | `metrics.py` |
 
 The sections below explain the span and confidence rows, and what each can and
@@ -143,7 +147,11 @@ patient:
 | `any_hit` | The model quoted at least one place the person marked. The lenient check. |
 | `all_hit` | The model quoted every place the person marked. The strict check. |
 | `hit_rate` | The share of marked places the model quoted. |
-| `mean_coverage` | On average, how much of each marked stretch the model's quotes cover (0 to 1). |
+| `mean_coverage` | On average, how much of each marked stretch the model's quotes cover (0 to 1). Every marked stretch counts equally. |
+| `char_coverage` | How much of all the marked text the quotes cover (0 to 1). A long stretch counts for more. Close to `mean_coverage` when the marked stretches are similar in length. |
+| `precision` | The share of the quoted characters that lie inside a marked stretch. Catches a model that quotes a whole page: full coverage, tiny precision. |
+| `mean_span_precision` | The same, with every quote counting equally rather than by length. |
+| `quoted_chars`, `n_pred` | How many characters and how many quotes the model gave. |
 
 ```python
 from oncotrace_bench.metrics import score_spans
@@ -158,7 +166,9 @@ quoted = [
 ]
 score_spans(marked, quoted)
 # {'n_gold': 2, 'any_hit': True, 'all_hit': False,
-#  'hit_rate': 0.5, 'mean_coverage': 0.25}
+#  'hit_rate': 0.5, 'mean_coverage': 0.25, 'char_coverage': 0.25,
+#  'precision': 0.3125, 'mean_span_precision': 0.4167,
+#  'quoted_chars': 160, 'n_pred': 2}
 ```
 
 **How to read it.** Look at `any_hit` and `all_hit` together; the truth is
@@ -177,21 +187,36 @@ skipped; `score_spans` returns `None` for them.
 
 ### Confidence score
 
-`confidence_score(confidence, correct)` gives a reward or a penalty for one
-answer, depending on how confident the model said it was and whether its label
-was right.
+`outcome_score(confidence, outcome)` gives a reward or a penalty for one answer,
+depending on how confident the model said it was and what kind of right or wrong
+the answer was. `answer_outcome` finds the kind by comparing the model's value
+with the person's:
 
-| Confidence | Label correct | Label wrong |
-|---|---|---|
-| high | +2 | -2 |
-| medium | +1.5 | -1.5 |
-| low | +1 | -1 |
+| Outcome | Meaning |
+|---|---|
+| `correct_value` | Same definite finding |
+| `correct_abstain` | Both say the report does not say or cannot tell |
+| `wrong_value` | Two different definite findings |
+| `fabricated` | The report does not say, the model named a finding (over-commit) |
+| `abstained_wrong` | The model said it cannot tell, the person marked something else |
 
-Most rewarded is confident and right; most penalized is confident and wrong.
-`mean_confidence_score` averages this over a list of `(confidence, correct)`
-pairs. A patient the model did not answer has no confidence, so leave them out
-and report how many you left out. The table is a parameter, so you can pass your
-own.
+| Confidence | Right | `wrong_value` | `fabricated` | `abstained_wrong` |
+|---|---|---|---|---|
+| high | +2 | -4 | -5 | -1 |
+| medium | +1.5 | -2 | -3 | -1 |
+| low | +1 | -1 | -2 | -1 |
+
+A right answer whose quotes are more than 10 times the marked text
+(`is_over_quoted`) is rewarded at most +1, the "low" reward, because it has not
+pinned down its evidence. It never makes a wrong answer worse.
+
+Most rewarded is confident and right; most penalized is confident and wrong. The
+penalty is bigger than the reward so that saying "high" only pays off when the
+model is right more than about 67% of the time. Score each field separately and
+report one average per field (`mean_outcome_score`) with `outcome_counts`. A
+patient the model did not answer has no confidence, so leave them out and report
+how many you left out. The full explanation and the reasons for each number are in
+[docs/metrics.md](docs/metrics.md#confidence-score).
 
 ### Choices made here
 
@@ -202,8 +227,8 @@ chosen here, so a reviewer can change any of it.
 | Metric | What Helena's proposal gave | What was chosen here |
 |---|---|---|
 | Span, yes or no | Do the spans intersect | `any_hit` as given. `all_hit` and `hit_rate` were added because a field can have several marked spans |
-| Span, percent | Intersection divided by the length of the marked span | `mean_coverage`, averaged over the marked spans, in characters rather than words (OncoTrace positions are characters) |
-| Confidence | The order: confident and right, then unsure and right, then unsure and wrong, then confident and wrong | The numbers +2, +1, -1, -2, and a medium level at +1.5 and -1.5 |
+| Span, percent | Intersection divided by the length of the marked span | `mean_coverage`, averaged over the marked spans, in characters rather than words (OncoTrace positions are characters). `char_coverage` is added next to it: the same intersection, summed over all marked characters instead of averaged per span (a reviewer asked whether spans should count equally or by length, so both are reported) |
+| Confidence | The order: confident and right, then unsure and right, then unsure and wrong, then confident and wrong | The numbers (+2, +1.5, +1 for right; -4, -2, -1 for wrong), a medium level, five outcomes so that a fabricated finding and a refusal to commit are told apart, and a fixed -1 for a refusal that was wrong, one extra point for a fabricated finding, and a reward cap for right answers that quote more than 10 times the marked text. Reasons in `docs/metrics.md` |
 | Missing data | Nothing | A field with no marked span is skipped for span scores. A patient the model did not answer is skipped for the confidence score |
 | Long quotes | Nothing | Not penalized, so `mean_coverage` is read with `any_hit` and `all_hit` |
 
