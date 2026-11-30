@@ -1,4 +1,4 @@
-"""Score span and confidence metrics on OncoTrace runs against the annotations.
+"""Score span and confidence metrics on OncoTrace answers against the annotations.
 
 For each run and each annotated field: how well the quotes match the spans a
 person marked (hit, two coverages, precision, quote length), and what the
@@ -6,14 +6,19 @@ confidence score gives, split by what kind of right or wrong each answer was.
 
 Writes a timestamped results folder with every table, a summary of the numbers,
 a provenance record and a README. Only patient IDs, labels, offsets and counts
-are written, so the folder can be committed. No report text is read.
+are written. No report text is read.
 
-Run from the repo root. The runs are passed explicitly; there are no defaults:
+The input is the committed answers in `inputs/` (labels, confidence and quote
+offsets, taken from the model runs by `extract_answers.py`), so this runs from a
+fresh clone with no special access. From the repo root:
 
     PYTHONPATH=src python experiments/span_and_confidence/analyze_span_confidence.py \
-        --run agentic=<run folder> --run one_shot=<run folder> \
-        --config agentic=<config yaml> --config one_shot=<config yaml> \
-        --not-shared-to "<where the run folders will be copied>"
+        --compare-to experiments/span_and_confidence/results/<committed folder>
+
+With no other arguments it reads the committed inputs and configs. `--compare-to`
+checks that every table and `summary.txt` match that committed folder byte for
+byte, and exits with an error if they do not. Everything can be overridden:
+`--answers LABEL=PATH`, `--config LABEL=PATH`, `--annotations DIR`.
 """
 
 import argparse
@@ -39,12 +44,32 @@ from oncotrace_bench.metrics import (
     score_spans,
 )
 from oncotrace_bench.metrics import merged as merged_spans
-from oncotrace_bench.provenance import build, not_shared_tag
-from oncotrace_bench.records import ANNOTATIONS_DIR, load_annotations, load_run
+from oncotrace_bench.provenance import build
+from oncotrace_bench.records import ANNOTATIONS_DIR, load_annotations
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
 DEFAULT_TASK = REPO_ROOT / "tasks" / "endo_myometrial_invasion.yaml"
+INPUTS_DIR = EXPERIMENT_DIR / "inputs"
+DEFAULT_ANSWERS = {
+    "agentic": INPUTS_DIR / "answers_agentic.json",
+    "one_shot": INPUTS_DIR / "answers_one_shot.json",
+}
+DEFAULT_CONFIGS = {
+    "agentic": EXPERIMENT_DIR / "configs" / "endometrial_openrouter_invasion_full.yaml",
+    "one_shot": EXPERIMENT_DIR
+    / "configs"
+    / "endometrial_openrouter_invasion_oneshot.yaml",
+}
+RUN_PROVENANCE = INPUTS_DIR / "run_provenance.json"
+# Files in a results folder that must match when a rerun is compared with it.
+COMPARED_FILES = (
+    "per_answer.csv",
+    "summary_spans.csv",
+    "summary_confidence.csv",
+    "coverage_gaps.csv",
+    "summary.txt",
+)
 
 FIELDS = tuple(INVASION_ABSTAIN_VALUES)
 LEVELS = ("high", "medium", "low")
@@ -68,7 +93,7 @@ Made {created} by `{command}`.
 
 | | |
 |---|---|
-| Runs | {runs} |
+| Answers | {answers} |
 | OncoTrace commit | {commits} |
 | Task contract | {contracts} |
 | Clinic commit | `{clinic_commit}`{dirty} |
@@ -77,6 +102,17 @@ All numbers are in `summary.txt`; the tables are the CSV files here:
 `per_answer.csv` (one row per run, patient and field), `summary_spans.csv`,
 `summary_confidence.csv`, `coverage_gaps.csv`. What each column means is in
 `docs/metrics.md`. The experiment README says how to rerun this.
+
+## Where the model runs are
+
+The answers in `inputs/` were taken from two model runs. Those run folders hold
+report excerpts, so they are not in Git. They were made on one laptop over
+OpenRouter and are **not in a shared folder yet**; the person who ran them can
+read them. Their SHA-256 folder digests are in `inputs/run_provenance.json`,
+under `folder_sha256`. `extract_answers.py` regenerates the answers from the run
+folders. Until the run folders are copied to a shared workspace, only someone
+with the laptop can rerun that extraction step; the analysis step runs from this
+repo alone.
 """
 
 
@@ -263,7 +299,9 @@ def coverage_gaps(rows: list[dict]) -> list[dict]:
 def write_csv(path: Path, rows: list[dict]) -> None:
     """Write dict rows to a CSV file with the keys of the first row as columns."""
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else [])
+        writer = csv.DictWriter(
+            handle, fieldnames=list(rows[0]) if rows else [], lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(rows)
 
@@ -287,11 +325,49 @@ def text_table(rows: list[dict], columns: list[str]) -> str:
     )
 
 
+def headline(
+    rows: list[dict], spans: list[dict], conf: list[dict], gaps: list[dict]
+) -> list[str]:
+    """Return the counts the findings quote, computed here so none is typed by hand."""
+    scored = sum(int(r["with_marked_span"]) for r in spans)
+    differences = [
+        abs(float(r["mean_coverage"]) - float(r["char_coverage"])) for r in spans
+    ]
+    levels = {lvl: sum(r["confidence"] == lvl for r in rows) for lvl in LEVELS}
+    fabricated = {
+        field: sum(int(r[FABRICATED]) for r in conf if r["field"] == field)
+        for field in FIELDS
+    }
+    return [
+        "# Headline counts (both runs and all fields together unless it says otherwise)",
+        f"answers with a marked span: {scored}",
+        f"largest difference between the two coverage averages, any run and field: {max(differences):.3f}",
+        f"answers whose two coverages differ by more than {GAP_THRESHOLD}: {len(gaps)} of {scored}",
+        f"answers quoting more than the over-quote cutoff: {sum(int(r['over_quoted']) for r in spans)} of {scored}",
+        f"smallest and largest useful share of the quotes, over runs and fields: {min(float(r['precision']) for r in spans):.2f} and {max(float(r['precision']) for r in spans):.2f}",
+        f"smallest and largest average quote length in characters: {min(float(r['quoted_chars']) for r in spans):.0f} and {max(float(r['quoted_chars']) for r in spans):.0f}",
+        f"confidence given across {len(rows)} answers: "
+        + ", ".join(f"{lvl} {n}" for lvl, n in levels.items()),
+        f"fabricated answers: {sum(fabricated.values())} of {len(rows)}",
+        "fabricated answers by field: "
+        + ", ".join(f"{field} {n}" for field, n in fabricated.items()),
+        "",
+    ]
+
+
 def write_summary(
-    path: Path, spans: list[dict], conf: list[dict], gaps: list[dict], left_out: dict
+    path: Path,
+    rows: list[dict],
+    spans: list[dict],
+    conf: list[dict],
+    gaps: list[dict],
+    left_out: dict,
 ) -> None:
     """Write summary.txt: every number the findings can cite."""
-    parts = ["# Left out of every table below (patients annotated, per run)"]
+    parts = [
+        *headline(rows, spans, conf, gaps),
+        "# Left out of every table below (patients annotated, per run)",
+    ]
     for run, counts in left_out.items():
         parts.append(
             f"{run}: not answered {counts['not_answered']}, "
@@ -370,62 +446,79 @@ def parse_args() -> argparse.Namespace:
     """Read the command line."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--run",
+        "--answers",
         action="append",
-        required=True,
+        default=[],
         metavar="LABEL=PATH",
-        help="an OncoTrace run folder",
+        help="answers file made by extract_answers.py (default: the committed ones)",
     )
     parser.add_argument(
         "--config",
         action="append",
         default=[],
         metavar="LABEL=PATH",
-        help="the config that made that run",
+        help="the config that made that run (default: the committed copies)",
     )
     parser.add_argument(
         "--task", type=Path, default=DEFAULT_TASK, help="the task contract"
     )
     parser.add_argument("--annotations", type=Path, default=ANNOTATIONS_DIR)
+    parser.add_argument("--run-provenance", type=Path, default=RUN_PROVENANCE)
     parser.add_argument("--out-root", type=Path, default=EXPERIMENT_DIR / "results")
     parser.add_argument(
         "--label", default="span_confidence", help="suffix of the results folder"
     )
     parser.add_argument(
-        "--not-shared-to",
-        help="where the run folders will be copied; they are on a laptop now",
+        "--compare-to",
+        type=Path,
+        help="a committed results folder: exit with an error unless the tables match it",
     )
     return parser.parse_args()
 
 
+def load_answers(path: Path) -> dict[str, dict]:
+    """Read an answers file: {patient: {"answer": {...}}}, the shape of a run."""
+    return json.loads(path.read_text())
+
+
+def compare_folders(new: Path, old: Path) -> list[str]:
+    """Return the compared files that differ between two results folders."""
+    return [
+        name
+        for name in COMPARED_FILES
+        if (new / name).read_bytes() != (old / name).read_bytes()
+    ]
+
+
 def main() -> None:
-    """Score the runs and write the results folder."""
+    """Score the answers and write the results folder."""
     args = parse_args()
-    runs = parse_pairs(args.run, "run")
-    configs = parse_pairs(args.config, "config")
+    answers = parse_pairs(args.answers, "answers") or DEFAULT_ANSWERS
+    configs = parse_pairs(args.config, "config") or DEFAULT_CONFIGS
     annotations = load_annotations(args.annotations)
 
-    inputs = {f"config:{label}": path for label, path in configs.items()}
+    inputs = {f"answers:{label}": path for label, path in answers.items()}
+    inputs.update({f"config:{label}": path for label, path in configs.items()})
+    inputs["run_provenance"] = args.run_provenance
     inputs.update(
         {f"annotation:{p}": args.annotations / f"{p}.json" for p in annotations}
     )
-    acknowledged = {}
-    if args.not_shared_to:
-        acknowledged = {not_shared_tag(label): args.not_shared_to for label in runs}
     # Call build() before writing the output folder, or the folder shows up as
-    # uncommitted in the record.
+    # uncommitted in the record. The model runs are not read here: the answers
+    # files were taken from them, and what OncoTrace recorded about the runs is
+    # kept in run_provenance.json.
     prov = build(
         inputs=inputs,
-        runs=runs,
+        runs={},
         repo_root=REPO_ROOT,
         task=args.task,
-        acknowledged=acknowledged or None,
         annotated_patients=len(annotations),
+        run_facts=json.loads(args.run_provenance.read_text()),
     )
 
     rows, left_out = [], {}
-    for label, path in runs.items():
-        run_rows, left_out[label] = score_run(label, load_run(path), annotations)
+    for label, path in answers.items():
+        run_rows, left_out[label] = score_run(label, load_answers(path), annotations)
         rows += run_rows
     spans = span_summary(rows)
     conf = confidence_summary(rows)
@@ -437,27 +530,32 @@ def main() -> None:
     write_csv(out / "summary_spans.csv", spans)
     write_csv(out / "summary_confidence.csv", conf)
     write_csv(out / "coverage_gaps.csv", gaps)
-    write_summary(out / "summary.txt", spans, conf, gaps, left_out)
+    write_summary(out / "summary.txt", rows, spans, conf, gaps, left_out)
 
     (out / "provenance.json").write_text(json.dumps(prov, indent=2) + "\n")
-    run_states = prov["runs"].values()
+    facts = prov["run_facts"].values()
     dirty = prov["clinic_repo"]["uncommitted_files"]
     (out / "README.md").write_text(
         README_TEMPLATE.format(
             created=prov["created_utc"],
-            command=f"analyze_span_confidence.py {' '.join(f'--run {k}={v}' for k, v in runs.items())}",
-            runs=", ".join(f"`{k}`" for k in runs),
+            command=f"analyze_span_confidence.py {' '.join(f'--answers {k}={v}' for k, v in answers.items())}",
+            answers=", ".join(f"`{k}`" for k in answers),
             commits=", ".join(
-                sorted({c for s in run_states for c in s["oncotrace_commits"]})
+                sorted({c for f in facts for c in f["oncotrace_commits"]})
             ),
             contracts=", ".join(
-                sorted({d[:12] for s in run_states for d in s["contract_digests"]})
+                sorted({d[:12] for f in facts for d in f["contract_digests"]})
             ),
             clinic_commit=prov["clinic_repo"]["commit"],
             dirty=f" (uncommitted files: {len(dirty)})" if dirty else "",
         )
     )
     print(f"wrote {out}")
+    if args.compare_to:
+        differ = compare_folders(out, args.compare_to)
+        if differ:
+            raise SystemExit(f"DIFFERS from {args.compare_to}: {', '.join(differ)}")
+        print(f"MATCHES {args.compare_to}: {', '.join(COMPARED_FILES)}")
 
 
 if __name__ == "__main__":

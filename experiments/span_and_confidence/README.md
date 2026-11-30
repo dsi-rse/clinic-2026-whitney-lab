@@ -41,47 +41,85 @@ are scored.
 
 ## How the runs were made
 
-Both were made on a laptop, over OpenRouter, from the launch scripts kept locally in
-`data/endometrial/` (not in Git). The scripts restart the run if no patient finishes
-for 30 minutes and reuse the output folder, so **both runs were resumed more than
-once**: a restarted run keeps the patients that already had a record. The agentic
-run also has two earlier attempts that were moved aside (`.failed_attempt1`,
-`.failed_attempt2`); this experiment uses the final folder only. Because of the
-resumes, the timings in each run folder describe only the last stretch, not the
-whole run, and are not used here.
+Both were made on a laptop, over OpenRouter, with the launch scripts in `launch/`.
+They are verbatim copies of the scripts that were used, so they contain the
+launching person's own paths (`cd`, `PYTHONPATH`); change them to rerun. The
+scripts restart the run if no patient finishes for 30 minutes and reuse the output
+folder, so **both runs were resumed more than once**: a restarted run keeps the
+patients that already had a record. The agentic run also has two earlier attempts
+that were moved aside (`.failed_attempt1`, `.failed_attempt2`); this experiment
+uses the final folder only. Because of the resumes, the timings in each run folder
+describe only the last stretch, not the whole run, and are not used here.
 
-The run folders hold report excerpts, so they are not in Git. They are on one
-laptop, not in the shared space, so `provenance.json` carries an acknowledgment
-(`<run>:not_shared`) saying where they will be copied once the cluster is
-reachable. Until then a teammate cannot rerun this from the run folders. The
-tables below are committed, so they can be read and checked.
+## Where the model runs are
+
+The run folders hold report excerpts (the model's rationale and tool events), so
+they are not in Git. They are on one laptop, not in a shared folder; only the
+person who ran them can read them. They will be copied to a shared workspace under
+`/net/spaces/annawoodard/oncotrace/workspaces/` once the cluster is reachable.
+
+Their SHA-256 folder digests (a digest of the unit files in each run) are in
+`inputs/run_provenance.json`, under `folder_sha256`. To check that a run folder is
+the one the answers came from, rerun `extract_answers.py` on it and compare the
+digest.
+
+So that the analysis does not need the run folders, `extract_answers.py` copies out
+only what the analysis reads, for the 66 annotated patients, into `inputs/`:
+whether the answer was given, the confidence, the value of each field, and the
+character offsets of the quotes. Every key it copies is on an allow-list in the
+script; no report text and no rationale is copied. The committed inputs are what
+the committed results were made from.
 
 ## How to rerun
 
-From a fresh clone of this branch, with the two run folders available:
+From a fresh clone, with nothing else: no run folders, no key, no cluster.
 
 ```bash
 git clone https://github.com/dsi-rse/clinic-2026-whitney-lab.git
 cd clinic-2026-whitney-lab
 git checkout span-confidence-experiment
-pip install -e .          # numpy, pandas and the rest are declared in pyproject.toml
+pip install -e .          # dependencies are declared in pyproject.toml
 PYTHONPATH=src python experiments/span_and_confidence/analyze_span_confidence.py \
-    --run agentic=<agentic run folder> \
-    --run one_shot=<one-shot run folder> \
-    --config agentic=experiments/span_and_confidence/configs/endometrial_openrouter_invasion_full.yaml \
-    --config one_shot=experiments/span_and_confidence/configs/endometrial_openrouter_invasion_oneshot.yaml \
-    --not-shared-to "<where the run folders are kept>"
+    --compare-to experiments/span_and_confidence/results/<committed results folder>
 ```
 
-It takes a few seconds and writes a new `results/<date_time>_span_confidence/`
-folder each time. The tables (`per_answer.csv`, `summary_*.csv`, `coverage_gaps.csv`)
-and `summary.txt` should reproduce exactly from the same run folders. The
-timestamp, `provenance.json` and `README.md` in the results folder will differ.
+The folder to compare to is the one named under "Current results" below. It takes
+a few seconds. The script reads the committed answers in `inputs/`, the committed
+annotations and the committed configs, writes a new
+`results/<date_time>_span_confidence/` folder, and then checks that
+`per_answer.csv`, `summary_spans.csv`, `summary_confidence.csv`,
+`coverage_gaps.csv` and `summary.txt` match the committed folder **byte for byte**.
+It prints `MATCHES` or exits with an error naming the files that differ. The
+timestamp, `provenance.json` and `README.md` in the new folder will differ; that is
+expected.
+
+To rebuild the inputs from the run folders (only possible where they are):
+
+```bash
+PYTHONPATH=src python experiments/span_and_confidence/extract_answers.py \
+    --run agentic=<agentic run folder> --run one_shot=<one-shot run folder>
+```
 
 The model outputs cannot be reproduced bit for bit; the runs are the evidence. The
-analysis from the run folders is exact.
+analysis from the committed answers is exact.
 
-## What is in a results folder
+## Current results
+
+(Named in the commit that adds the results.)
+
+## What is in this experiment
+
+| Path | Holds |
+|---|---|
+| `analyze_span_confidence.py` | The analysis. Reads `inputs/`, writes a results folder |
+| `extract_answers.py` | Copies the answers out of run folders into `inputs/` |
+| `inputs/answers_<run>.json` | Per annotated patient: answered or not, confidence, each field's value, quote offsets |
+| `inputs/run_provenance.json` | What OncoTrace recorded about each run, and its folder digest |
+| `configs/` | Copies of the configs the two runs were started with |
+| `launch/` | The scripts that started and restarted the runs, verbatim |
+| `results/<date_time>_span_confidence/` | One folder per analysis run (see below) |
+
+A results folder holds:
 
 | File | Holds |
 |---|---|
@@ -89,7 +127,7 @@ analysis from the run folders is exact.
 | `summary_spans.csv` | Span scores averaged over patients, per run and field |
 | `summary_confidence.csv` | Outcome counts and mean scores, per run and field |
 | `coverage_gaps.csv` | Answers whose two coverages differ by more than 0.2 |
-| `summary.txt` | Every number from the tables, laid out for reading |
+| `summary.txt` | The headline counts and every table, laid out for reading |
 | `provenance.json` | What produced the folder (see `AGENTS.md`) |
 
 Only patient IDs, labels, character offsets and counts are written. No report text.
