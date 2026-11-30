@@ -1,9 +1,9 @@
 {
-  "created_utc": "2026-11-30T00:04:26+00:00",
+  "created_utc": "2026-11-30T00:05:10+00:00",
   "python": "3.13.6",
   "clinic_repo": {
     "path": "/Users/rebecca/clinic-2026-whitney-lab-exp",
-    "commit": "398bbd9ce83439fa031c9c7bae7a21b99921aad4",
+    "commit": "704ccec53a773f5a85b351cbaec4ed6124479de0",
     "branch": "span-confidence-experiment",
     "remote": "dsi-rse/clinic-2026-whitney-lab",
     "uncommitted_files": []
@@ -294,11 +294,7 @@
       "sha256": "efd51a8b86914d4ac0b16402f23664609c180279692b15aad4ff97406f91471b"
     }
   },
-  "runs": {},
-  "task": "/Users/rebecca/clinic-2026-whitney-lab-exp/tasks/endo_myometrial_invasion.yaml",
-  "task_sha256": "3a1ee704a4a456519147c16ba5462c11a402a6eecab80ff5569f0f2721bc3c88",
-  "annotated_patients": 66,
-  "run_facts": {
+  "runs": {
     "agentic": {
       "contract_digests": [
         "3d75c05160a75b389185bf60519844b561a83fb70ae724492c146a9a700ffa64"
@@ -413,5 +409,12 @@
       "server_starts_known": false,
       "units_without_contract": 0
     }
-  }
+  },
+  "task": "/Users/rebecca/clinic-2026-whitney-lab-exp/tasks/endo_myometrial_invasion.yaml",
+  "task_sha256": "3a1ee704a4a456519147c16ba5462c11a402a6eecab80ff5569f0f2721bc3c88",
+  "acknowledged": {
+    "agentic:not_shared": "a shared workspace under /net/spaces/annawoodard/oncotrace/workspaces/ once the cluster is reachable",
+    "one_shot:not_shared": "a shared workspace under /net/spaces/annawoodard/oncotrace/workspaces/ once the cluster is reachable"
+  },
+  "annotated_patients": 66
 }

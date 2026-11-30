@@ -105,9 +105,12 @@ analysis from the committed answers is exact.
 
 ## Current results
 
-**Use `results/2026-11-29_180426_span_confidence/`.** It was made by the bare command above, from the committed inputs only, on a clean checkout.
+**Use `results/2026-11-29_180510_span_confidence/`.** It was made by the bare command above, from the committed inputs only, on a clean checkout, and its provenance record passes `make check-provenance`.
 
-`results/2026-11-29_174841_span_confidence/` is an earlier attempt and is kept as evidence. It was made from the run folders directly, by an earlier version of the script that did not write the headline counts and wrote CSV files with CRLF line endings. Its four CSV tables hold the same rows and values as the current ones; this was checked by hand, by reading both sets of CSV files and comparing the parsed rows, not by committed code. Do not compare a rerun with it: the line endings and `summary.txt` differ.
+Earlier attempts:
+
+- `results/2026-11-29_174841_span_confidence/` was made from the run folders directly, by an earlier version of the script that did not write the headline counts and wrote CSV files with CRLF line endings. Kept as evidence. Its four CSV tables hold the same rows and values as the current ones; this was checked by hand, by reading both sets of CSV files and comparing the parsed rows, not by committed code. Do not compare a rerun with it: the line endings and `summary.txt` differ.
+- `results/2026-11-29_180426_span_confidence/` was the first folder made from the committed inputs. Its provenance record had no runs recorded, so the checker rejected it, and it was **removed from the tree** (it is still in the Git history, in commit `f8aeae9`). Its tables matched the current folder byte for byte, which `--compare-to` showed when the current folder was made.
 
 ## What is in this experiment
 

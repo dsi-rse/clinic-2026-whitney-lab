@@ -1,13 +1,13 @@
 # Span and confidence results
 
-Made 2026-11-30T00:04:26+00:00 by `analyze_span_confidence.py --answers agentic=/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/inputs/answers_agentic.json --answers one_shot=/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/inputs/answers_one_shot.json`.
+Made 2026-11-30T00:05:10+00:00 by `analyze_span_confidence.py --answers agentic=/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/inputs/answers_agentic.json --answers one_shot=/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/inputs/answers_one_shot.json`.
 
 | | |
 |---|---|
 | Answers | `agentic`, `one_shot` |
 | OncoTrace commit | d4b7fd32c44989d2e68d3c7790c23e33da0544b8 |
 | Task contract | 0ae875aa09f6, 3d75c05160a7 |
-| Clinic commit | `398bbd9ce83439fa031c9c7bae7a21b99921aad4` |
+| Clinic commit | `704ccec53a773f5a85b351cbaec4ed6124479de0` |
 
 All numbers are in `summary.txt`; the tables are the CSV files here:
 `per_answer.csv` (one row per run, patient and field), `summary_spans.csv`,
