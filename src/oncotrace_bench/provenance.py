@@ -288,6 +288,7 @@ def build(
     task: Path | None = None,
     analysis_repos: dict | None = None,
     acknowledged: dict | None = None,
+    run_states: dict | None = None,
     **extra: object,
 ) -> dict:
     """Assemble the provenance record for one experiment run.
@@ -313,6 +314,11 @@ def build(
             `not_shared_tag(run)` covers a run folder that is still on a
             laptop, with where it will be copied. `check()` then
             stops failing on that tag, and the reason stays in the record.
+        run_states: name -> a `run_state()` dict that was saved earlier, for an
+            analysis that cannot reach the run folders (a fresh clone does not
+            have them). Recorded under the same "runs" key as `runs`, so `check()`
+            treats them alike. Save them with `run_state()` where the folder is;
+            never write one by hand.
         **extra: anything else (counts, arguments) is stored as given.
 
     Returns:
@@ -326,7 +332,10 @@ def build(
             name: {"path": str(path), "sha256": sha256(Path(path))}
             for name, path in inputs.items()
         },
-        "runs": {name: run_state(Path(path)) for name, path in runs.items()},
+        "runs": {
+            **{name: run_state(Path(path)) for name, path in runs.items()},
+            **(run_states or {}),
+        },
     }
     if task is not None:
         # Same two keys #11 used, so records from either side read the same way.

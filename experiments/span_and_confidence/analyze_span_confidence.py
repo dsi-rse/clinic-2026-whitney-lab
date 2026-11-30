@@ -565,17 +565,17 @@ def main() -> None:
     # Call build() before writing the output folder, or the folder shows up as
     # uncommitted in the record. The model runs are not read here: the answers
     # files were taken from them. What OncoTrace recorded about the runs was read
-    # by run_state() when the answers were extracted, and is kept in
-    # run_provenance.json; it goes in the record as the runs' facts.
+    # by run_state() when the answers were extracted and saved in
+    # run_provenance.json; build() records it as the runs' facts.
     prov = build(
         inputs=inputs,
         runs={},
         repo_root=REPO_ROOT,
         task=args.task,
         acknowledged={not_shared_tag(label): NOT_SHARED_TO for label in answers},
+        run_states=json.loads(args.run_provenance.read_text()),
         annotated_patients=len(annotations),
     )
-    prov["runs"] = json.loads(args.run_provenance.read_text())
 
     rows, left_out = [], {}
     for label, path in answers.items():

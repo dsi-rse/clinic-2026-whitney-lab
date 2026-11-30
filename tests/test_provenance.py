@@ -433,6 +433,35 @@ def test_build_records_the_analysis_checkout_with_its_commit(tmp_path: Path) -> 
     assert "runs" in record
 
 
+def test_build_records_saved_run_states_under_runs(tmp_path: Path) -> None:
+    """A run_state() saved earlier is recorded as a run, so check() treats it as one."""
+    saved = {
+        "oncotrace_commits": ["a" * 40],
+        "contract_digests": ["b" * 64],
+        "records": 3,
+    }
+    record = build(
+        inputs={},
+        runs={},
+        repo_root=git_repo(tmp_path / "repo"),
+        run_states={"saved": saved},
+    )
+    assert record["runs"]["saved"] == saved
+
+
+def test_build_keeps_runs_read_from_folders_next_to_saved_ones(tmp_path: Path) -> None:
+    """Both ways of naming a run end up under the one "runs" key."""
+    run = tmp_path / "run"
+    (run / "units").mkdir(parents=True)
+    record = build(
+        inputs={},
+        runs={"live": run},
+        repo_root=git_repo(tmp_path / "repo"),
+        run_states={"saved": {"records": 1}},
+    )
+    assert set(record["runs"]) == {"live", "saved"}
+
+
 def test_an_analysis_repo_that_recorded_nothing_is_a_problem(tmp_path: Path) -> None:
     """A typo'd analysis-repo path records no commit, and must not pass."""
     record = build(
