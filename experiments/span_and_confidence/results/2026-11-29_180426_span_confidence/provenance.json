@@ -1,0 +1,417 @@
+{
+  "created_utc": "2026-11-30T00:04:26+00:00",
+  "python": "3.13.6",
+  "clinic_repo": {
+    "path": "/Users/rebecca/clinic-2026-whitney-lab-exp",
+    "commit": "398bbd9ce83439fa031c9c7bae7a21b99921aad4",
+    "branch": "span-confidence-experiment",
+    "remote": "dsi-rse/clinic-2026-whitney-lab",
+    "uncommitted_files": []
+  },
+  "inputs": {
+    "answers:agentic": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/inputs/answers_agentic.json",
+      "sha256": "2729233fd756a5df59ac1e4143fc11f26eb8d584ca53a7c1aad773cdcc6c69cf"
+    },
+    "answers:one_shot": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/inputs/answers_one_shot.json",
+      "sha256": "88cca8f950f52ddbc12cd06108e2bb9c0245715aa43f239f7d68a18768a68cd9"
+    },
+    "config:agentic": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/configs/endometrial_openrouter_invasion_full.yaml",
+      "sha256": "ffbd1053162588e75a0c1e40fa5e17c0cf6145926e09b56264e47a31042b9740"
+    },
+    "config:one_shot": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/configs/endometrial_openrouter_invasion_oneshot.yaml",
+      "sha256": "f8d3c20805434a5107f07b10d3dbd6dd644b5763518a9ddc945521529bf2f89d"
+    },
+    "run_provenance": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/experiments/span_and_confidence/inputs/run_provenance.json",
+      "sha256": "0b4777af193dc1574190fb44b9fabe2efff85aa6c4c65445d0fe9cccebd17ab4"
+    },
+    "annotation:TCGA-2E-A9G8": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-2E-A9G8.json",
+      "sha256": "1654612cbeefe94f65565e84f0018e21e9fca15017b13a1a2efa793041df45ec"
+    },
+    "annotation:TCGA-4E-A92E": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-4E-A92E.json",
+      "sha256": "7a0b528080b0bcb970705fd7c03aaa2ebd2b502850e9d763b39d12430b6e80d6"
+    },
+    "annotation:TCGA-5B-A90C": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-5B-A90C.json",
+      "sha256": "bf98ceb4d77acc31fae9c274d63ddf022720b6f94330d6adb2b89349bf017b09"
+    },
+    "annotation:TCGA-5S-A9Q8": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-5S-A9Q8.json",
+      "sha256": "434ef391abe407d1d665f2f6dab9342a3f6a5b1f9251b878de475a6c0f5455c9"
+    },
+    "annotation:TCGA-A5-A0G1": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0G1.json",
+      "sha256": "d2915fc5b28931f8ab57842a08b017f505dd227f37389f6ce3eba8987f7a70e2"
+    },
+    "annotation:TCGA-A5-A0G2": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0G2.json",
+      "sha256": "8b4e915cf9f86ace185a8c7c3c49f775caff3b4ca0897aecb697bc23f52e8e36"
+    },
+    "annotation:TCGA-A5-A0G3": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0G3.json",
+      "sha256": "952cc4be665a4efb890047988682796e83a7e795a23d06ab63a269fa60d9ccf4"
+    },
+    "annotation:TCGA-A5-A0G5": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0G5.json",
+      "sha256": "acb181ec03556d86e5d068094d7de7f5dda6b6090b1579f0d1f620c57c5f40ac"
+    },
+    "annotation:TCGA-A5-A0G9": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0G9.json",
+      "sha256": "b5c1c52ba5d61e53bef1f43ff0a175136f033abb0fa86511d2decf9098b5ce2d"
+    },
+    "annotation:TCGA-A5-A0GA": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GA.json",
+      "sha256": "06d471151da772f0b1bc214e445de2b478f6dd43aa966b76a3fe37814fa662bf"
+    },
+    "annotation:TCGA-A5-A0GB": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GB.json",
+      "sha256": "147a547f2c21cb60a2faceab01a8876c8a019f5ef768d451d025096bce78355d"
+    },
+    "annotation:TCGA-A5-A0GD": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GD.json",
+      "sha256": "a37c0f67e14c84fe29b0cfb4b35df00eed76e077713add8dfd13de30d66fc87b"
+    },
+    "annotation:TCGA-A5-A0GE": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GE.json",
+      "sha256": "454ce9afee0cd4d7b49d7d51b7e10e0230bf86bf9e3c520f83a33ec301886106"
+    },
+    "annotation:TCGA-A5-A0GG": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GG.json",
+      "sha256": "d51e2ede23cf70cf789c76fc144c4fe3ff2aef4446abe7f877697523b79ea302"
+    },
+    "annotation:TCGA-A5-A0GH": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GH.json",
+      "sha256": "89ef04e54184a2bcf497fac64371e5585c5f61ecfd172eb8d706b28522f090cc"
+    },
+    "annotation:TCGA-A5-A0GI": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GI.json",
+      "sha256": "f8f7f206ff87c51d72a838e82e07260580e063a3b18317060d31e569d633be10"
+    },
+    "annotation:TCGA-A5-A0GJ": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GJ.json",
+      "sha256": "2be3418055764eeac02dd22209800585979874c99ae79f9a29182beef57adf77"
+    },
+    "annotation:TCGA-A5-A0GM": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GM.json",
+      "sha256": "903eaa04dfa8d74206d3c629f946e81a121e1ed1713b84a8be7ffe41989dd3cb"
+    },
+    "annotation:TCGA-A5-A0GN": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GN.json",
+      "sha256": "8e88ea30174b10577000a013f651c703571b4363e5f2a7846826c3a4d849dc94"
+    },
+    "annotation:TCGA-A5-A0GP": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GP.json",
+      "sha256": "03617d8b9bf8a28ebc5dc164ac0d77a25422e59df189593ccb156fe6485fbfa9"
+    },
+    "annotation:TCGA-A5-A0GQ": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GQ.json",
+      "sha256": "2bde6bcf94282d335831cb426198da98edaff5c658a5567de0e2a9115db0183e"
+    },
+    "annotation:TCGA-A5-A0GR": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GR.json",
+      "sha256": "2fde1b3741170b4365bca4d42bb9c6fee6b81de02a9f0befc84985866e97c2a6"
+    },
+    "annotation:TCGA-A5-A0GU": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GU.json",
+      "sha256": "3b79d8e1138df487dcb9553bddb1d7c5201f01b3b8ef41945a644cbc736edbeb"
+    },
+    "annotation:TCGA-A5-A0GV": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GV.json",
+      "sha256": "56c92c715e9671d473fbba136ef790d87b4eae89f5a47e63f940e32815ef8661"
+    },
+    "annotation:TCGA-A5-A0GW": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GW.json",
+      "sha256": "85f69d4883a16b0c55ee08aaaac0e6c3f18f242cdffe9d44a602f64885586e4f"
+    },
+    "annotation:TCGA-A5-A0GX": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0GX.json",
+      "sha256": "7f67713c674136789b8e79cfb118045a42f4a206c752bb9d8e61fb2ced5ed73d"
+    },
+    "annotation:TCGA-A5-A0R6": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0R6.json",
+      "sha256": "54500ab1d7e3307fbe35a5ca0cd92f52d59abca75653af45263b81ed69000225"
+    },
+    "annotation:TCGA-A5-A0R7": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0R7.json",
+      "sha256": "db4b039956527cc708d94e9d1d2f78536a077eebd72e7cdecb5ebc50587b99b9"
+    },
+    "annotation:TCGA-A5-A0R8": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0R8.json",
+      "sha256": "2e836e5b44477e099c277b0606e1129a240be28daa1627c7e021a2b425807948"
+    },
+    "annotation:TCGA-A5-A0R9": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0R9.json",
+      "sha256": "9424beb91eb56a28cd24ce0dec1d81889a54ba35c6e462c632eb210d82a741e9"
+    },
+    "annotation:TCGA-A5-A0RA": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0RA.json",
+      "sha256": "ea12aee2b3820783d38f9a13cdbb9eafd8b654b26786ce69db5f9965f501f2b9"
+    },
+    "annotation:TCGA-A5-A0VO": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0VO.json",
+      "sha256": "4bc9d395d0a7cbc30e8c5c7ad498fa04839978a558690972fadc8576953ff194"
+    },
+    "annotation:TCGA-A5-A0VP": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0VP.json",
+      "sha256": "5e816bd8af98e5f5e0ba435f5609da184c4317bd9ff9ba85322756e512a99621"
+    },
+    "annotation:TCGA-A5-A0VQ": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A0VQ.json",
+      "sha256": "ea3b483fe0c2ba54d05564761f3b23960f4ed95cb301a1cd6c41452eb129d9ba"
+    },
+    "annotation:TCGA-A5-A1OF": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A1OF.json",
+      "sha256": "895d67fa8f98848fe5dd96ad984fb0fdd6153ac02181ae51545ea28a4d575fd2"
+    },
+    "annotation:TCGA-A5-A1OG": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A1OG.json",
+      "sha256": "b3d4b82619294ff89a8654524466ed77d80e42c1347098b95ea163fcc9bbd43e"
+    },
+    "annotation:TCGA-A5-A1OH": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A1OH.json",
+      "sha256": "016212f114d5970e57b98879272ec690885b002ed13103ab68f9fe1c013a6079"
+    },
+    "annotation:TCGA-A5-A1OJ": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A1OJ.json",
+      "sha256": "09bcd40d512727f015976dacf2db753d83d79911ef0e51d9df6644002d36a4f8"
+    },
+    "annotation:TCGA-A5-A1OK": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A1OK.json",
+      "sha256": "3efe70f60affab78120d0e6667955427655ecc8c15d931f4c3697c3d76fcf7b7"
+    },
+    "annotation:TCGA-A5-A2K2": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A2K2.json",
+      "sha256": "e0614c2582e6837bb76c515606e468da282f2dd7e14e3b58bd197645d2e119c3"
+    },
+    "annotation:TCGA-A5-A2K3": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A2K3.json",
+      "sha256": "6da2f651e5b5d1992dd3d390004af681e482828fe3a1c08c6920bf8b9e890e6d"
+    },
+    "annotation:TCGA-A5-A2K4": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A2K4.json",
+      "sha256": "a8bd20776eea5f374a30df93dcc1caa9d4300b03ac1d37c264bdb1b1765c4e03"
+    },
+    "annotation:TCGA-A5-A2K5": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A2K5.json",
+      "sha256": "8d01d3dee85d2de23f271447775eb39ba699de6d4e4935286f199db04e35ebe3"
+    },
+    "annotation:TCGA-A5-A2K7": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A2K7.json",
+      "sha256": "1c7fb30cbcf12900a6c8bc588c8e2780feb683f2275c1b63a10c2b432483d7ae"
+    },
+    "annotation:TCGA-A5-A3LO": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A3LO.json",
+      "sha256": "1b8d9986de1b4238cb18fc4136ecd44d28de9cf10bf5b734ee6e4decf60c2426"
+    },
+    "annotation:TCGA-A5-A3LP": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A3LP.json",
+      "sha256": "9e9cc45cd8b36c78e35103e7372b1498e49d9c7d5ed2c99b1fcfd662aa15b37a"
+    },
+    "annotation:TCGA-A5-A7WJ": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A7WJ.json",
+      "sha256": "76d7ee4d60671e54923d3541770dd4db30a64a208593104ef72579ccd9c7f236"
+    },
+    "annotation:TCGA-A5-A7WK": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-A7WK.json",
+      "sha256": "ed21df0e47ea738ac0736f8e479f9277c957f85b6b16d0946402ca43f77d35d2"
+    },
+    "annotation:TCGA-A5-AB3J": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-A5-AB3J.json",
+      "sha256": "f2c818e14a310a02e167000ae85a3b0fce224d98a40cac7a840af72624521898"
+    },
+    "annotation:TCGA-AJ-A23M": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A23M.json",
+      "sha256": "d1d90824d5ce04a3c78849a755b080b671c86b9e42cea578a1c514ae82976091"
+    },
+    "annotation:TCGA-AJ-A23N": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A23N.json",
+      "sha256": "d7ededb0c0f9170f86bd1ba7f7681147cf019f056d230bfd3e1de7897cb231a5"
+    },
+    "annotation:TCGA-AJ-A23O": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A23O.json",
+      "sha256": "1fb812bd1adc26c4729e16da054a0926bf470237e88d25d8b15b20671cedc83a"
+    },
+    "annotation:TCGA-AJ-A2QK": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A2QK.json",
+      "sha256": "b8cb0ef483d468dfaa8e2c596329a1bb5d834fe5ed22a879bf45b8aef58dba6d"
+    },
+    "annotation:TCGA-AJ-A2QL": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A2QL.json",
+      "sha256": "61f0414951162c5b5dcba49a6a0d643464df90655b75b4fbd79197da442e9385"
+    },
+    "annotation:TCGA-AJ-A2QM": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A2QM.json",
+      "sha256": "5fb379fa39e53b339f7b5e93f9ca460f0e95a292f5b21422e00a07a5b696fa1f"
+    },
+    "annotation:TCGA-AJ-A2QN": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A2QN.json",
+      "sha256": "df7253e305b3e8e9039fcb392d04b17cab320201597e7156ea5ad04c7469958e"
+    },
+    "annotation:TCGA-AJ-A2QO": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A2QO.json",
+      "sha256": "63ab6b8ac61ec5b02298fb2fb1cb8cd1597d90ea8ed3fa289bdc9d85ad66d8c7"
+    },
+    "annotation:TCGA-AJ-A3BD": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3BD.json",
+      "sha256": "422c0e02eb5378fc6f92f5d35b46ad53f1caf311db319a9de3054630832217cb"
+    },
+    "annotation:TCGA-AJ-A3BF": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3BF.json",
+      "sha256": "7fd3341fa1596aa87224cda1142e06a2703d862aa587bad7af1f1a148e61cc66"
+    },
+    "annotation:TCGA-AJ-A3BG": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3BG.json",
+      "sha256": "88ac2ac35fcc3cd7120b1aa878f7f8525e7548b77b7895cd8e24a9fd54cccf1a"
+    },
+    "annotation:TCGA-AJ-A3BI": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3BI.json",
+      "sha256": "d65387ee5d1ba2379ae53caea083db819ca7a53489737eaaa0f859dda0180a74"
+    },
+    "annotation:TCGA-AJ-A3BK": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3BK.json",
+      "sha256": "9d070597b385f1bb22cbe7335ac79b38a9f9ecb816891e742cc5c0a9a2f77e07"
+    },
+    "annotation:TCGA-AJ-A3EJ": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3EJ.json",
+      "sha256": "03c46032321f2d591c9008240c8cb86bd522b73dcb4819e12b116afc88ce2359"
+    },
+    "annotation:TCGA-AJ-A3EK": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3EK.json",
+      "sha256": "fb47cb65941da5b4e52706f979536feb42b2caa167f45f9c489e09dcfa02a3d1"
+    },
+    "annotation:TCGA-AJ-A3EL": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3EL.json",
+      "sha256": "1ed06f820a3971f2a59f82ef3d37b7523799cdb3503456529340f70210add3fa"
+    },
+    "annotation:TCGA-AJ-A3EM": {
+      "path": "/Users/rebecca/clinic-2026-whitney-lab-exp/annotations/endo_myometrial_invasion/TCGA-AJ-A3EM.json",
+      "sha256": "efd51a8b86914d4ac0b16402f23664609c180279692b15aad4ff97406f91471b"
+    }
+  },
+  "runs": {},
+  "task": "/Users/rebecca/clinic-2026-whitney-lab-exp/tasks/endo_myometrial_invasion.yaml",
+  "task_sha256": "3a1ee704a4a456519147c16ba5462c11a402a6eecab80ff5569f0f2721bc3c88",
+  "annotated_patients": 66,
+  "run_facts": {
+    "agentic": {
+      "contract_digests": [
+        "3d75c05160a75b389185bf60519844b561a83fb70ae724492c146a9a700ffa64"
+      ],
+      "folder_sha256": "2d44c94c45c73b4b3fafc7e195ac9b263726d1506c7d1b4651dbc55a3400d56f",
+      "group_access": {
+        "chain": [
+          {
+            "group": "wheel",
+            "group_ok": true,
+            "path": "/"
+          },
+          {
+            "group": "admin",
+            "group_ok": true,
+            "path": "/Users"
+          },
+          {
+            "group": "staff",
+            "group_ok": true,
+            "path": "/Users/rebecca"
+          },
+          {
+            "group": "staff",
+            "group_ok": true,
+            "path": "/Users/rebecca/clinic-2026-whitney-lab"
+          },
+          {
+            "group": "staff",
+            "group_ok": true,
+            "path": "/Users/rebecca/clinic-2026-whitney-lab/runs"
+          },
+          {
+            "group": "staff",
+            "group_ok": false,
+            "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_agentic"
+          }
+        ],
+        "reachable": false
+      },
+      "oncotrace_commits": [
+        "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+      ],
+      "oncotrace_modified": false,
+      "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_agentic",
+      "patients_extracted": 66,
+      "providers": [
+        "Wafer"
+      ],
+      "records": 546,
+      "served_models": [
+        "z-ai/glm-5.3-flash"
+      ],
+      "server_starts": [],
+      "server_starts_known": false,
+      "units_without_contract": 0
+    },
+    "one_shot": {
+      "contract_digests": [
+        "0ae875aa09f61ca45d1278b1d60e79df59fd5715d285033f4ad688117468f2e2"
+      ],
+      "folder_sha256": "c8a7e9630bda507d20f74dd09af4869ad31f5ca1d76c18bd06b3e758681c5103",
+      "group_access": {
+        "chain": [
+          {
+            "group": "wheel",
+            "group_ok": true,
+            "path": "/"
+          },
+          {
+            "group": "admin",
+            "group_ok": true,
+            "path": "/Users"
+          },
+          {
+            "group": "staff",
+            "group_ok": true,
+            "path": "/Users/rebecca"
+          },
+          {
+            "group": "staff",
+            "group_ok": true,
+            "path": "/Users/rebecca/clinic-2026-whitney-lab"
+          },
+          {
+            "group": "staff",
+            "group_ok": true,
+            "path": "/Users/rebecca/clinic-2026-whitney-lab/runs"
+          },
+          {
+            "group": "staff",
+            "group_ok": false,
+            "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_oneshot"
+          }
+        ],
+        "reachable": false
+      },
+      "oncotrace_commits": [
+        "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+      ],
+      "oncotrace_modified": false,
+      "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_oneshot",
+      "patients_extracted": 66,
+      "providers": [
+        "Wafer"
+      ],
+      "records": 546,
+      "served_models": [
+        "z-ai/glm-5.3-flash"
+      ],
+      "server_starts": [],
+      "server_starts_known": false,
+      "units_without_contract": 0
+    }
+  }
+}

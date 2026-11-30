@@ -105,7 +105,9 @@ analysis from the committed answers is exact.
 
 ## Current results
 
-(Named in the commit that adds the results.)
+**Use `results/2026-11-29_180426_span_confidence/`.** It was made by the bare command above, from the committed inputs only, on a clean checkout.
+
+`results/2026-11-29_174841_span_confidence/` is an earlier attempt and is kept as evidence. It was made from the run folders directly, by an earlier version of the script that did not write the headline counts and wrote CSV files with CRLF line endings. Its four CSV tables hold the same rows and values as the current ones; this was checked by hand, by reading both sets of CSV files and comparing the parsed rows, not by committed code. Do not compare a rerun with it: the line endings and `summary.txt` differ.
 
 ## What is in this experiment
 
