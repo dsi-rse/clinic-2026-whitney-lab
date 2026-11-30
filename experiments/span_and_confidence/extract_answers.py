@@ -8,7 +8,9 @@ text and no rationale are copied: every key is on an allow-list below.
 
 It writes, into `inputs/`:
 
-- `answers_<label>.json`: {patient: {"answer": {...}}}, the shape of a run;
+- `answers_<label>/units/<patient>.json`: one file per annotated patient, holding
+  `unit`, `document_chars` (length of the report, a number) and `answer`. This is
+  the layout of a run folder, so the analysis reads it with `records.load_run`;
 - `run_provenance.json`: what OncoTrace recorded about each run (commit, contract
   digest, model provider), plus `folder_sha256`, a digest of the run's unit files,
   so a reader can tell whether a run folder is the one these answers came from.
@@ -86,12 +88,20 @@ def main() -> None:
     for label, run_dir in runs.items():
         records = load_run(run_dir)
         answers = {
-            patient: {"answer": keep(records[patient]["answer"])}
+            patient: {
+                "unit": patient,
+                "document_chars": records[patient].get("document_chars"),
+                "answer": keep(records[patient]["answer"]),
+            }
             for patient in annotated
             if patient in records
         }
-        out = args.out_dir / f"answers_{label}.json"
-        out.write_text(json.dumps(answers, indent=1, sort_keys=True) + "\n")
+        out = args.out_dir / f"answers_{label}" / "units"
+        out.mkdir(parents=True, exist_ok=True)
+        for patient, record in answers.items():
+            (out / f"{patient}.json").write_text(
+                json.dumps(record, indent=1, sort_keys=True) + "\n"
+            )
         state = run_state(run_dir)
         state.pop("raw", None)
         state["folder_sha256"] = folder_digest(run_dir)

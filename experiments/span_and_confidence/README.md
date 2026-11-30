@@ -37,13 +37,14 @@ are scored.
 | Model | `z-ai/glm-5.3-flash` through OpenRouter, provider `wafer/us` (recorded in `provenance.json`) |
 | OncoTrace commit | recorded in `provenance.json` (both runs the same) |
 | Task contract | `tasks/endo_myometrial_invasion.yaml` |
-| Configs | `configs/endometrial_openrouter_invasion_full.yaml` (agentic), `configs/endometrial_openrouter_invasion_oneshot.yaml` (one-shot); copies of the configs the runs were started with |
+| Configs | `config/endometrial_openrouter_invasion_full.yaml` (agentic), `config/endometrial_openrouter_invasion_oneshot.yaml` (one-shot): the configs the runs were started with, unchanged |
 
 ## How the runs were made
 
 Both were made on a laptop, over OpenRouter, with the launch scripts in `launch/`.
-They are verbatim copies of the scripts that were used, so they contain the
-launching person's own paths (`cd`, `PYTHONPATH`); change them to rerun. The
+They are the scripts that were used. Only the `cd` and `PYTHONPATH` lines were
+changed, because they named the launching person's own directories: the script now
+changes to the repo root itself and reads the OncoTrace clone from `ONCOTRACE_DIR`. The
 scripts restart the run if no patient finishes for 30 minutes and reuse the output
 folder, so **both runs were resumed more than once**: a restarted run keeps the
 patients that already had a record. The agentic run also has two earlier attempts
@@ -105,12 +106,12 @@ analysis from the committed answers is exact.
 
 ## Current results
 
-**Use `results/2026-11-29_180510_span_confidence/`.** It was made by the bare command above, from the committed inputs only, on a clean checkout, and its provenance record passes `make check-provenance`.
+**Use the folder named in the commit that adds it (see the list at the end of this section).** It was made by the bare command above, from the committed inputs only, on a clean checkout, and its provenance record passes `make check-provenance`.
 
 Earlier attempts:
 
 - `results/2026-11-29_174841_span_confidence/` was made from the run folders directly, by an earlier version of the script that did not write the headline counts and wrote CSV files with CRLF line endings. Kept as evidence. Its four CSV tables hold the same rows and values as the current ones; this was checked by hand, by reading both sets of CSV files and comparing the parsed rows, not by committed code. Do not compare a rerun with it: the line endings and `summary.txt` differ.
-- `results/2026-11-29_180426_span_confidence/` was the first folder made from the committed inputs. Its provenance record had no runs recorded, so the checker rejected it, and it was **removed from the tree** (it is still in the Git history, in commit `f8aeae9`). Its tables matched the current folder byte for byte, which `--compare-to` showed when the current folder was made.
+- `results/2026-11-29_180426_span_confidence/` was the first folder made from the committed inputs. Its provenance record had no runs recorded, so the checker rejected it, and it was **removed from the tree** (it is still in this branch's Git history; `git log --all -- experiments/span_and_confidence/results/2026-11-29_180426_span_confidence` finds it). Its tables matched the current folder byte for byte, which `--compare-to` showed when the current folder was made.
 
 ## What is in this experiment
 
@@ -118,10 +119,10 @@ Earlier attempts:
 |---|---|
 | `analyze_span_confidence.py` | The analysis. Reads `inputs/`, writes a results folder |
 | `extract_answers.py` | Copies the answers out of run folders into `inputs/` |
-| `inputs/answers_<run>.json` | Per annotated patient: answered or not, confidence, each field's value, quote offsets |
+| `inputs/answers_<run>/units/<patient>.json` | One file per annotated patient, in the layout of a run folder: report length, answered or not, confidence, each field's value, quote offsets |
 | `inputs/run_provenance.json` | What OncoTrace recorded about each run, and its folder digest |
-| `configs/` | Copies of the configs the two runs were started with |
-| `launch/` | The scripts that started and restarted the runs, verbatim |
+| `../../config/endometrial_openrouter_invasion_*.yaml` | The configs the two runs were started with (in the repo's `config/` folder, because the paths inside them are relative to it) |
+| `launch/` | The scripts that started and restarted the runs, with the two path lines changed (see above) |
 | `results/<date_time>_span_confidence/` | One folder per analysis run (see below) |
 
 A results folder holds:

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Full-cohort myometrial invasion and depth on OpenRouter, from a laptop. Local helper, not in Git.
+# Full-cohort myometrial invasion and depth on OpenRouter, from a laptop. Committed as it was used, except the `cd` and `PYTHONPATH` lines and the comment about how to run it: they named the author's own directories.
 #
 # Starts the run, checks progress every minute, and if no new patient has
 # finished for STALL_SECONDS it stops the run and starts it again. The same
 # output folder is reused, so patients that already have a record are kept.
 #
 # Before you start: plug in the charger, keep the lid open, stay on one Wi-Fi.
-# Run from anywhere:   bash data/endometrial/run_full_with_watchdog.sh
+# Run from anywhere:   ONCOTRACE_DIR=<oncotrace clone> bash <this script>
 # Stop it with Ctrl-C. To resume later, run the same command again.
 
-cd /Users/rebecca/clinic-2026-whitney-lab || exit 1
+cd "$(dirname "$0")/../../.." || exit 1   # the repo root
 set -a; source .env; set +a
 
 OUT=runs/2026-11-19_invasion_full_agentic
@@ -19,7 +19,8 @@ WORKERS=5
 STALL_SECONDS=1800
 MAX_RESTARTS=10
 LOG="$OUT.watchdog.log"
-export PYTHONPATH=/Users/rebecca/oncotrace
+# A clone of dsi-rse/oncotrace at the commit named in inputs/run_provenance.json.
+export PYTHONPATH="${ONCOTRACE_DIR:?set ONCOTRACE_DIR to that clone}"
 
 mkdir -p "$OUT"
 count() { ls "$OUT/units" 2>/dev/null | wc -l | tr -d ' '; }

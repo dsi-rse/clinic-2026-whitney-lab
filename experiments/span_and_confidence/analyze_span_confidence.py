@@ -34,6 +34,7 @@ from oncotrace_bench.metrics import (
     FABRICATED,
     INVASION_ABSTAIN_VALUES,
     OUTCOMES,
+    WRONG_VALUE,
     answer_outcome,
     confidence_score,
     is_over_quoted,
@@ -45,21 +46,19 @@ from oncotrace_bench.metrics import (
 )
 from oncotrace_bench.metrics import merged as merged_spans
 from oncotrace_bench.provenance import build, not_shared_tag
-from oncotrace_bench.records import ANNOTATIONS_DIR, load_annotations
+from oncotrace_bench.records import ANNOTATIONS_DIR, load_annotations, load_run
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
 DEFAULT_TASK = REPO_ROOT / "tasks" / "endo_myometrial_invasion.yaml"
 INPUTS_DIR = EXPERIMENT_DIR / "inputs"
 DEFAULT_ANSWERS = {
-    "agentic": INPUTS_DIR / "answers_agentic.json",
-    "one_shot": INPUTS_DIR / "answers_one_shot.json",
+    "agentic": INPUTS_DIR / "answers_agentic",
+    "one_shot": INPUTS_DIR / "answers_one_shot",
 }
 DEFAULT_CONFIGS = {
-    "agentic": EXPERIMENT_DIR / "configs" / "endometrial_openrouter_invasion_full.yaml",
-    "one_shot": EXPERIMENT_DIR
-    / "configs"
-    / "endometrial_openrouter_invasion_oneshot.yaml",
+    "agentic": REPO_ROOT / "config" / "endometrial_openrouter_invasion_full.yaml",
+    "one_shot": REPO_ROOT / "config" / "endometrial_openrouter_invasion_oneshot.yaml",
 }
 RUN_PROVENANCE = INPUTS_DIR / "run_provenance.json"
 # The two model runs are on one laptop. Recorded as the reason in provenance.json.
@@ -173,6 +172,7 @@ def score_run(label: str, run: dict, annotations: dict) -> tuple[list[dict], dic
                     "score_symmetric": confidence_score(
                         answer["confidence"], right, SYMMETRIC_TABLE
                     ),
+                    "document_chars": record.get("document_chars"),
                     "marked_chars": sum(
                         s["end"] - s["start"] for s in merged_spans(marked)
                     ),
@@ -194,6 +194,21 @@ def score_run(label: str, run: dict, annotations: dict) -> tuple[list[dict], dic
                 }
             )
     return rows, left_out
+
+
+def whole_report_precision(rows: list[dict]) -> float | None:
+    """Return the useful share a model would get by quoting the whole report.
+
+    A reference point: such a model covers every marked span (coverage 1.0), and
+    the share of its quote that lies inside marked text is the marked characters
+    over the report length. Averaged over the answers that have both numbers.
+    """
+    shares = [
+        r["marked_chars"] / r["document_chars"]
+        for r in rows
+        if r["marked_chars"] and r["document_chars"]
+    ]
+    return statistics.mean(shares) if shares else None
 
 
 def span_summary(rows: list[dict]) -> list[dict]:
@@ -228,6 +243,7 @@ def span_summary(rows: list[dict]) -> list[dict]:
                             "n_pred",
                         )
                     },
+                    "whole_report_precision": whole_report_precision(scored),
                     "max_coverage_gap": max(gaps) if gaps else None,
                     "gap_over_threshold": sum(g > GAP_THRESHOLD for g in gaps),
                     "over_quoted": sum(r["over_quoted"] for r in scored),
@@ -343,9 +359,39 @@ def headline(
         field: sum(int(r[FABRICATED]) for r in conf if r["field"] == field)
         for field in FIELDS
     }
+    runs = list(dict.fromkeys(r["run"] for r in conf))
+    by_key = {(r["run"], r["field"]): r for r in conf}
+    between_runs = [
+        abs(
+            float(by_key[(runs[0], field)]["mean_score"])
+            - float(by_key[(runs[1], field)]["mean_score"])
+        )
+        for field in FIELDS
+        if len(runs) > 1
+    ]
+    drops = {
+        key: float(r["mean_score"]) - float(r["mean_score_symmetric"])
+        for key, r in by_key.items()
+    }
+    wholes = [float(r["whole_report_precision"]) for r in spans]
     return [
         "# Headline counts (both runs and all fields together unless it says otherwise)",
+        "answers with a marked span, per run: "
+        + ", ".join(
+            f"{run} {sum(int(r['with_marked_span']) for r in spans if r['run'] == run)}"
+            for run in runs
+        ),
         f"answers with a marked span: {scored}",
+        f"reference: useful share of a quote of the whole report, smallest and largest over runs and fields: {min(wholes):.2f} and {max(wholes):.2f} (its coverage is 1.00 by construction)",
+        f"largest difference between the two runs in a field's mean score, new table: {max(between_runs):.2f}",
+        "change in mean score from the old symmetric table to the new one, by run and field: "
+        + ", ".join(
+            f"{run} {field} {drops[(run, field)]:+.2f}" for (run, field) in drops
+        ),
+        "wrong values (two different findings), by run and field: "
+        + ", ".join(
+            f"{run} {field} {r[WRONG_VALUE]}" for (run, field), r in by_key.items()
+        ),
         f"largest difference between the two coverage averages, any run and field: {max(differences):.3f}",
         f"answers whose two coverages differ by more than {GAP_THRESHOLD}: {len(gaps)} of {scored}",
         f"answers quoting more than the over-quote cutoff: {sum(int(r['over_quoted']) for r in spans)} of {scored}",
@@ -393,6 +439,7 @@ def write_summary(
                 "char_coverage",
                 "precision",
                 "mean_span_precision",
+                "whole_report_precision",
                 "n_no_quote",
                 "quoted_chars",
                 "n_pred",
@@ -455,7 +502,7 @@ def parse_args() -> argparse.Namespace:
         action="append",
         default=[],
         metavar="LABEL=PATH",
-        help="answers file made by extract_answers.py (default: the committed ones)",
+        help="answers folder made by extract_answers.py (default: the committed ones)",
     )
     parser.add_argument(
         "--config",
@@ -481,9 +528,12 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_answers(path: Path) -> dict[str, dict]:
-    """Read an answers file: {patient: {"answer": {...}}}, the shape of a run."""
-    return json.loads(path.read_text())
+def relative(path: Path) -> Path:
+    """Return `path` relative to the repo root when it is inside it."""
+    try:
+        return Path(path).resolve().relative_to(REPO_ROOT)
+    except ValueError:
+        return Path(path)
 
 
 def compare_folders(new: Path, old: Path) -> list[str]:
@@ -502,7 +552,11 @@ def main() -> None:
     configs = parse_pairs(args.config, "config") or DEFAULT_CONFIGS
     annotations = load_annotations(args.annotations)
 
-    inputs = {f"answers:{label}": path for label, path in answers.items()}
+    inputs = {
+        f"answers:{label}:{unit.stem}": unit
+        for label, path in answers.items()
+        for unit in sorted((path / "units").glob("*.json"))
+    }
     inputs.update({f"config:{label}": path for label, path in configs.items()})
     inputs["run_provenance"] = args.run_provenance
     inputs.update(
@@ -525,7 +579,7 @@ def main() -> None:
 
     rows, left_out = [], {}
     for label, path in answers.items():
-        run_rows, left_out[label] = score_run(label, load_answers(path), annotations)
+        run_rows, left_out[label] = score_run(label, load_run(path), annotations)
         rows += run_rows
     spans = span_summary(rows)
     conf = confidence_summary(rows)
@@ -545,7 +599,7 @@ def main() -> None:
     (out / "README.md").write_text(
         README_TEMPLATE.format(
             created=prov["created_utc"],
-            command=f"analyze_span_confidence.py {' '.join(f'--answers {k}={v}' for k, v in answers.items())}",
+            command=f"analyze_span_confidence.py {' '.join(f'--answers {k}={relative(v)}' for k, v in answers.items())}",
             answers=", ".join(f"`{k}`" for k in answers),
             commits=", ".join(
                 sorted({c for f in facts for c in f["oncotrace_commits"]})
