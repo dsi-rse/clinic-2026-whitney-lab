@@ -44,7 +44,7 @@ from oncotrace_bench.metrics import (
     score_spans,
 )
 from oncotrace_bench.metrics import merged as merged_spans
-from oncotrace_bench.provenance import build
+from oncotrace_bench.provenance import build, not_shared_tag
 from oncotrace_bench.records import ANNOTATIONS_DIR, load_annotations
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
@@ -62,6 +62,11 @@ DEFAULT_CONFIGS = {
     / "endometrial_openrouter_invasion_oneshot.yaml",
 }
 RUN_PROVENANCE = INPUTS_DIR / "run_provenance.json"
+# The two model runs are on one laptop. Recorded as the reason in provenance.json.
+NOT_SHARED_TO = (
+    "a shared workspace under /net/spaces/annawoodard/oncotrace/workspaces/ "
+    "once the cluster is reachable"
+)
 # Files in a results folder that must match when a rerun is compared with it.
 COMPARED_FILES = (
     "per_answer.csv",
@@ -505,16 +510,18 @@ def main() -> None:
     )
     # Call build() before writing the output folder, or the folder shows up as
     # uncommitted in the record. The model runs are not read here: the answers
-    # files were taken from them, and what OncoTrace recorded about the runs is
-    # kept in run_provenance.json.
+    # files were taken from them. What OncoTrace recorded about the runs was read
+    # by run_state() when the answers were extracted, and is kept in
+    # run_provenance.json; it goes in the record as the runs' facts.
     prov = build(
         inputs=inputs,
         runs={},
         repo_root=REPO_ROOT,
         task=args.task,
+        acknowledged={not_shared_tag(label): NOT_SHARED_TO for label in answers},
         annotated_patients=len(annotations),
-        run_facts=json.loads(args.run_provenance.read_text()),
     )
+    prov["runs"] = json.loads(args.run_provenance.read_text())
 
     rows, left_out = [], {}
     for label, path in answers.items():
@@ -533,7 +540,7 @@ def main() -> None:
     write_summary(out / "summary.txt", rows, spans, conf, gaps, left_out)
 
     (out / "provenance.json").write_text(json.dumps(prov, indent=2) + "\n")
-    facts = prov["run_facts"].values()
+    facts = prov["runs"].values()
     dirty = prov["clinic_repo"]["uncommitted_files"]
     (out / "README.md").write_text(
         README_TEMPLATE.format(
