@@ -106,12 +106,15 @@ analysis from the committed answers is exact.
 
 ## Current results
 
-**Use the folder named in the commit that adds it (see the list at the end of this section).** It was made by the bare command above, from the committed inputs only, on a clean checkout, and its provenance record passes `make check-provenance`.
+**Use `results/2026-11-29_181011_span_confidence/`.** It was made by the bare command above, from the committed inputs only, on a clean checkout, and its provenance record passes `make check-provenance`.
 
-Earlier attempts:
+Earlier attempts, kept as evidence:
 
-- `results/2026-11-29_174841_span_confidence/` was made from the run folders directly, by an earlier version of the script that did not write the headline counts and wrote CSV files with CRLF line endings. Kept as evidence. Its four CSV tables hold the same rows and values as the current ones; this was checked by hand, by reading both sets of CSV files and comparing the parsed rows, not by committed code. Do not compare a rerun with it: the line endings and `summary.txt` differ.
-- `results/2026-11-29_180426_span_confidence/` was the first folder made from the committed inputs. Its provenance record had no runs recorded, so the checker rejected it, and it was **removed from the tree** (it is still in this branch's Git history; `git log --all -- experiments/span_and_confidence/results/2026-11-29_180426_span_confidence` finds it). Its tables matched the current folder byte for byte, which `--compare-to` showed when the current folder was made.
+- `results/2026-11-29_174841_span_confidence/` was made from the run folders directly, by an earlier version of the script that wrote no headline counts and wrote CSV files with CRLF line endings. Its four CSV tables hold the same rows and values as the later ones; this was checked by hand, by reading both sets of CSV files and comparing the parsed rows, not by committed code.
+- `results/2026-11-29_180510_span_confidence/` was made from the committed inputs, before the second round of fixes (configs moved, inputs read with `load_run`, a whole-report reference column, comparisons computed in `summary.txt`). Its tables hold the same values as the current ones in every column they share; `per_answer.csv` and `summary_spans.csv` lack the columns added later. This was checked by hand, by comparing the parsed CSV rows.
+- `results/2026-11-29_180426_span_confidence/` was the first folder made from the committed inputs. Its provenance record had no runs recorded, so the checker rejected it, and it was **removed from the tree**; `git log --all -- experiments/span_and_confidence/results/2026-11-29_180426_span_confidence` finds it in this branch's history.
+
+Do not compare a rerun with an earlier folder: the files differ. Compare with the current one.
 
 ## What is in this experiment
 
