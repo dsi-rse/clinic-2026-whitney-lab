@@ -52,6 +52,8 @@ that were moved aside (`.failed_attempt1`, `.failed_attempt2`); this experiment
 uses the final folder only. Because of the resumes, the timings in each run folder
 describe only the last stretch, not the whole run, and are not used here.
 
+What the runs read: the report text and the patient list (`data/endometrial/roster_ucec.csv`) are built by `scripts/endometrial_data/download.sh` from the public TCGA reports (see `docs/local-data.md`). The analysis here does not read either; it reads only the annotated patients' answers, so the patient list does not change any table.
+
 ## Where the model runs are
 
 The run folders hold report excerpts (the model's rationale and tool events), so
