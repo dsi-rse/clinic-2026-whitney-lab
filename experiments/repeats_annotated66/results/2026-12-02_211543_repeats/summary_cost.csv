@@ -1,0 +1,15 @@
+mode,measure,mean_over_repeats,min,max
+agentic,model_calls,281.0,270,295
+agentic,prompt_tokens,1946716.6,1808790,2047738
+agentic,completion_tokens,532774.6,523796,547627
+agentic,rejected_answers,78.0,72,92
+agentic,most_calls_one_patient,10.6,9,13
+agentic,minutes,15.27,14.21,17.2
+agentic,patients,66.0,66,66
+oneshot,model_calls,133.2,122,145
+oneshot,prompt_tokens,967635.6,878151,1046455
+oneshot,completion_tokens,443983.6,431053,465960
+oneshot,rejected_answers,66.4,55,75
+oneshot,most_calls_one_patient,5.6,4,7
+oneshot,minutes,12.16,9.59,13.85
+oneshot,patients,66.0,66,66

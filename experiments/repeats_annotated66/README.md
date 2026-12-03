@@ -95,6 +95,13 @@ PYTHONPATH=src python experiments/repeats_annotated66/extract_answers.py \
     --run agentic_r1=<run folder> ... --run oneshot_r5=<run folder>
 ```
 
+## Current results
+
+**Use `results/2026-12-02_211543_repeats/`.** It was made by the bare command above
+from the committed inputs, on a clean checkout (commit `303af3a`, no uncommitted
+files). `make check-provenance` reports 1 record checked and 0 problems, with notes
+that the run folders are not shared and that no job log was kept.
+
 ## What is in this experiment
 
 | Path | Holds |
