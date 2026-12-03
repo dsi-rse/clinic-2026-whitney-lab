@@ -144,6 +144,11 @@ so both runs were resumed more than once; the agentic run also has two earlier a
 set aside. The model runs cannot be reproduced bit for bit; the analysis from the
 extracted answers is exact.
 
+**Use `results/2026-12-02_213200_full_cohort/`.** It was made by the bare command
+below from the committed inputs, on a clean checkout (commit `43390c4`, no uncommitted
+files). `make check-provenance` reports 1 record checked and 0 problems, with notes that
+the run folders are not shared and that no job log was kept.
+
 ### Where the model runs are
 
 The run folders hold report excerpts, so they are not in Git. They are on one laptop,
