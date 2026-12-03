@@ -106,8 +106,9 @@ Earlier attempt, kept as evidence: `results/2026-12-02_211543_repeats/` (commit
 `303af3a`) was made before the always-guess reference rows were added to
 `summary_correct.csv`. Its `per_patient.csv`, `summary_consistency.csv`,
 `summary_cost.csv`, `changed_answers.csv` and the model rows of `summary_correct.csv`
-are identical to the current ones (checked with `cmp` for `per_patient.csv`; the rest
-by reading both sets of files, not by committed code).
+are byte for byte the same as the current ones, and so are the first ten rows of
+`summary_correct.csv` (the model rows). This was checked by hand with `cmp` and
+`diff`, not by committed code.
 
 Do not compare a rerun with the earlier folder: the files differ. Compare with the
 current one.
