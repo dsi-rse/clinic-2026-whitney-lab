@@ -73,8 +73,7 @@ From a fresh clone, with nothing else: no run folders, no key, no cluster.
 git clone https://github.com/dsi-rse/clinic-2026-whitney-lab.git
 cd clinic-2026-whitney-lab
 git checkout repeats-66-annotated
-pip install -e .          # dependencies are declared in pyproject.toml
-pip install matplotlib    # only for layers.png; the tables do not need it
+pip install -e ".[plots]" # dependencies are declared in pyproject.toml; "plots" (matplotlib) is only for layers.png
 PYTHONPATH=src python experiments/repeats_annotated66/analyze_repeats.py \
     --compare-to experiments/repeats_annotated66/results/<committed results folder>
 ```
