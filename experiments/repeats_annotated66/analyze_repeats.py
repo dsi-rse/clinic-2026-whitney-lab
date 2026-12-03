@@ -24,6 +24,7 @@ byte, and exits with an error if they do not.
 import argparse
 import csv
 import json
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -206,8 +207,6 @@ def draw_layers(rows: list[dict], path: Path) -> None:
     the repeat that disagreed. Patients are sorted so the ones that changed come
     first. matplotlib is only needed for this figure, not for the tables.
     """
-    from collections import Counter
-
     import matplotlib.pyplot as plt
     import numpy as np
 
@@ -273,6 +272,41 @@ def draw_layers(rows: list[dict], path: Path) -> None:
     fig.tight_layout()
     fig.savefig(path, dpi=170)
     plt.close(fig)
+
+
+def guess_baseline(annotations: dict) -> list[dict]:
+    """Return, per field, how many answers match always guessing the commonest mark.
+
+    A reference row: a model that ignored the report and always gave the value
+    most patients have would get this many right. It is scored the same way as the
+    model's answers, so the numbers are out of the same count. It is computed from
+    the annotations alone.
+    """
+    out = []
+    for field in FIELDS:
+        marks = [
+            a["fields"][field]["value"]
+            for _, a in sorted(annotations.items())
+            if a["fields"].get(field) is not None
+        ]
+        common = Counter(marks).most_common(1)[0][0]
+        outcomes = [
+            answer_outcome(common, mark, INVASION_ABSTAIN_VALUES[field])
+            for mark in marks
+        ]
+        scored = [o for o in outcomes if o is not None]
+        right = sum(o in (CORRECT_VALUE, CORRECT_ABSTAIN) for o in scored)
+        out.append(
+            {
+                "mode": f"always {common!r}",
+                "field": field,
+                "scored_per_repeat": len(scored),
+                "right_per_repeat": str(right),
+                "min_right": right,
+                "max_right": right,
+            }
+        )
+    return out
 
 
 def cost_summary(runs: dict[str, dict], seconds: dict[str, float | None]) -> list[dict]:
@@ -458,7 +492,7 @@ def main() -> None:
     runs = {label: load_run(folder) for label, folder in folders.items()}
     rows = per_patient_rows(runs)
     consistency = consistency_summary(rows, runs)
-    correct = correct_summary(runs, annotations)
+    correct = correct_summary(runs, annotations) + guess_baseline(annotations)
     cost = cost_summary(runs, {l: run_states[l]["extract_seconds"] for l in labels})
     changed = [r for r in rows if not r["identical"]]
 
