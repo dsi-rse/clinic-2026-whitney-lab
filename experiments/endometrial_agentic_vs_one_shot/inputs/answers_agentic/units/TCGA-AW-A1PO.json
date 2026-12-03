@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "none_stated",
+  "myometrial_invasion": "cannot_be_determined",
+  "myometrial_invasion_percent": "not_applicable",
+  "specimen_type": "other_or_not_stated",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 9976,
+  "model_calls": 6,
+  "prompt_tokens": 32389,
+  "rejected_by_reason": {
+   "citation_quote_not_found": 1,
+   "submission_fields_missing": 1,
+   "unknown_source": 1
+  }
+ },
+ "unit": "TCGA-AW-A1PO"
+}

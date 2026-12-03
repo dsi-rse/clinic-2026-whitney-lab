@@ -1,0 +1,20 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "none_stated",
+  "myometrial_invasion": "cannot_be_determined",
+  "myometrial_invasion_percent": "not_applicable",
+  "specimen_type": "other_or_not_stated",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 13422,
+  "model_calls": 2,
+  "prompt_tokens": 9289,
+  "rejected_by_reason": {
+   "submission_fields_missing": 7
+  }
+ },
+ "unit": "TCGA-DF-A2KS"
+}

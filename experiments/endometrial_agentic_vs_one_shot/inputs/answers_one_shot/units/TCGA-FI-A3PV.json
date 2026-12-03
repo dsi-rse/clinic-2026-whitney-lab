@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "none_stated",
+  "myometrial_invasion": "not_identified",
+  "myometrial_invasion_percent": "not_applicable",
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 21133,
+  "model_calls": 5,
+  "prompt_tokens": 42248,
+  "rejected_by_reason": {
+   "answer_malformed": 1,
+   "citation_quote_ambiguous": 1,
+   "citation_quote_not_found": 4,
+   "submission_fields_missing": 2
+  }
+ },
+ "unit": "TCGA-FI-A3PV"
+}

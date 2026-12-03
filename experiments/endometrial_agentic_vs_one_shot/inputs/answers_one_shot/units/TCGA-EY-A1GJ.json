@@ -1,0 +1,20 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "not_identified",
+  "myometrial_invasion_percent": "not_applicable",
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 7296,
+  "model_calls": 2,
+  "prompt_tokens": 13342,
+  "rejected_by_reason": {
+   "submission_fields_missing": 3
+  }
+ },
+ "unit": "TCGA-EY-A1GJ"
+}

@@ -1,0 +1,11 @@
+mode,field,scored_per_repeat,right_per_repeat,min_right,max_right
+agentic,myometrial_invasion,66,64 | 63 | 64 | 64 | 64,63,64
+agentic,myometrial_invasion_percent,66,53 | 53 | 54 | 54 | 53,53,54
+agentic,depth_basis,65,37 | 38 | 39 | 38 | 38,37,39
+agentic,adenomyosis_relation,66,52 | 47 | 48 | 47 | 48,47,52
+agentic,specimen_type,64,63 | 63 | 63 | 63 | 63,63,63
+oneshot,myometrial_invasion,66,64 | 64 | 64 | 64 | 64,64,64
+oneshot,myometrial_invasion_percent,66,54 | 54 | 53 | 54 | 54,53,54
+oneshot,depth_basis,65,39 | 39 | 36 | 37 | 39,36,39
+oneshot,adenomyosis_relation,66,52 | 48 | 50 | 50 | 50,48,52
+oneshot,specimen_type,64,63 | 63 | 63 | 63 | 63,63,63

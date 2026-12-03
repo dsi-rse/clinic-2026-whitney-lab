@@ -1,0 +1,3 @@
+arm,units,answered,model_calls,calls_per_patient,prompt_tokens,completion_tokens,refusals
+agentic,546,546,2318,4.25,14402964,4620120,585
+one_shot,546,546,1106,2.03,7076944,3746766,587

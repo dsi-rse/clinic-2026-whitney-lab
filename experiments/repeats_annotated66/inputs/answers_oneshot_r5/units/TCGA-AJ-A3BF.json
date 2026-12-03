@@ -1,0 +1,96 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "none_stated",
+  "myometrial_invasion": "not_identified",
+  "myometrial_invasion_percent": "not_applicable",
+  "quotes": {
+   "adenomyosis_relation": [],
+   "depth_basis": [
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 662,
+     "source": "pathology_report",
+     "start": 623
+    },
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 3580,
+     "source": "pathology_report",
+     "start": 3518
+    }
+   ],
+   "myometrial_invasion": [
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 662,
+     "source": "pathology_report",
+     "start": 623
+    },
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 3580,
+     "source": "pathology_report",
+     "start": 3518
+    },
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 831,
+     "source": "pathology_report",
+     "start": 708
+    },
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 961,
+     "source": "pathology_report",
+     "start": 835
+    },
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 4764,
+     "source": "pathology_report",
+     "start": 4690
+    }
+   ],
+   "myometrial_invasion_percent": [
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 662,
+     "source": "pathology_report",
+     "start": 623
+    }
+   ],
+   "specimen_type": [
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 421,
+     "source": "pathology_report",
+     "start": 346
+    },
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 3015,
+     "source": "pathology_report",
+     "start": 2872
+    },
+    {
+     "document": "3673A111-6F2E-4374-A0E7-BA436D644F0D",
+     "end": 2267,
+     "source": "pathology_report",
+     "start": 2221
+    }
+   ]
+  },
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 7855,
+  "model_calls": 1,
+  "prompt_tokens": 6136,
+  "rejected_answers": 0
+ },
+ "document_chars": 7593,
+ "unit": "TCGA-AJ-A3BF"
+}

@@ -1,0 +1,72 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "less_than_50",
+  "quotes": {
+   "adenomyosis_relation": [],
+   "depth_basis": [
+    {
+     "document": "A730192C-227E-4A86-96B9-8670D3F5EF59",
+     "end": 724,
+     "source": "pathology_report",
+     "start": 612
+    }
+   ],
+   "myometrial_invasion": [
+    {
+     "document": "A730192C-227E-4A86-96B9-8670D3F5EF59",
+     "end": 724,
+     "source": "pathology_report",
+     "start": 612
+    },
+    {
+     "document": "A730192C-227E-4A86-96B9-8670D3F5EF59",
+     "end": 1219,
+     "source": "pathology_report",
+     "start": 1069
+    }
+   ],
+   "myometrial_invasion_percent": [
+    {
+     "document": "A730192C-227E-4A86-96B9-8670D3F5EF59",
+     "end": 724,
+     "source": "pathology_report",
+     "start": 612
+    },
+    {
+     "document": "A730192C-227E-4A86-96B9-8670D3F5EF59",
+     "end": 1305,
+     "source": "pathology_report",
+     "start": 1179
+    }
+   ],
+   "specimen_type": [
+    {
+     "document": "A730192C-227E-4A86-96B9-8670D3F5EF59",
+     "end": 406,
+     "source": "pathology_report",
+     "start": 306
+    },
+    {
+     "document": "A730192C-227E-4A86-96B9-8670D3F5EF59",
+     "end": 2128,
+     "source": "pathology_report",
+     "start": 2063
+    }
+   ]
+  },
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 4474,
+  "model_calls": 2,
+  "prompt_tokens": 11711,
+  "rejected_answers": 1
+ },
+ "document_chars": 5182,
+ "unit": "TCGA-A5-A0GP"
+}

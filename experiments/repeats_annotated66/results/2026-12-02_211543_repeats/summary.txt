@@ -1,0 +1,55 @@
+Five repeats of the same run on the 66 annotated patients.
+
+agentic: 50 of 66 patients had the same answer for all five fields in all five repeats.
+oneshot: 48 of 66 patients had the same answer for all five fields in all five repeats.
+
+59 rows below changed between repeats (one row = one mode, patient and field).
+
+Patients with identical answers in all 5 repeats (summary_consistency.csv)
+mode     field                        patients  identical_in_all_5  share
+agentic  myometrial_invasion          66        65                  0.98 
+agentic  myometrial_invasion_percent  66        63                  0.95 
+agentic  depth_basis                  66        60                  0.91 
+agentic  adenomyosis_relation         66        54                  0.82 
+agentic  specimen_type                66        66                  1.00 
+agentic  confidence                   66        57                  0.86 
+agentic  all five fields              66        50                  0.76 
+oneshot  myometrial_invasion          66        66                  1.00 
+oneshot  myometrial_invasion_percent  66        62                  0.94 
+oneshot  depth_basis                  66        62                  0.94 
+oneshot  adenomyosis_relation         66        52                  0.79 
+oneshot  specimen_type                66        66                  1.00 
+oneshot  confidence                   66        60                  0.91 
+oneshot  all five fields              66        48                  0.73 
+
+Right answers per repeat, against the person's mark (summary_correct.csv)
+mode     field                        scored_per_repeat  right_per_repeat        min_right  max_right
+agentic  myometrial_invasion          66                 64 | 63 | 64 | 64 | 64  63         64       
+agentic  myometrial_invasion_percent  66                 53 | 53 | 54 | 54 | 53  53         54       
+agentic  depth_basis                  65                 37 | 38 | 39 | 38 | 38  37         39       
+agentic  adenomyosis_relation         66                 52 | 47 | 48 | 47 | 48  47         52       
+agentic  specimen_type                64                 63 | 63 | 63 | 63 | 63  63         63       
+oneshot  myometrial_invasion          66                 64 | 64 | 64 | 64 | 64  64         64       
+oneshot  myometrial_invasion_percent  66                 54 | 54 | 53 | 54 | 54  53         54       
+oneshot  depth_basis                  65                 39 | 39 | 36 | 37 | 39  36         39       
+oneshot  adenomyosis_relation         66                 52 | 48 | 50 | 50 | 50  48         52       
+oneshot  specimen_type                64                 63 | 63 | 63 | 63 | 63  63         63       
+
+What one run cost, averaged over the 5 repeats (summary_cost.csv). Minutes are wall-clock on a laptop with 5 workers; they are not a speed ranking.
+mode     measure                 mean_over_repeats  min      max    
+agentic  model_calls             281.00             270      295    
+agentic  prompt_tokens           1946716.60         1808790  2047738
+agentic  completion_tokens       532774.60          523796   547627 
+agentic  rejected_answers        78.00              72       92     
+agentic  most_calls_one_patient  10.60              9        13     
+agentic  minutes                 15.27              14.21    17.20  
+agentic  patients                66.00              66       66     
+oneshot  model_calls             133.20             122      145    
+oneshot  prompt_tokens           967635.60          878151   1046455
+oneshot  completion_tokens       443983.60          431053   465960 
+oneshot  rejected_answers        66.40              55       75     
+oneshot  most_calls_one_patient  5.60               4        7      
+oneshot  minutes                 12.16              9.59     13.85  
+oneshot  patients                66.00              66       66     
+
+A field's value is compared as written. A repeat that gives the same value with a different quote counts as the same answer.

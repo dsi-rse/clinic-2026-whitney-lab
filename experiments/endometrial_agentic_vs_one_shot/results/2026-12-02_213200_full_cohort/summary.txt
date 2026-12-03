@@ -1,0 +1,58 @@
+Agentic and one-shot, each run once on 546 patients.
+
+Both answered: 546 of 546 patients.
+Model calls: agentic 2318, one_shot 1106 (2.1 times).
+Prompt tokens: agentic 14402964, one_shot 7076944 (2.0 times).
+The two modes gave different values on 8 answers (disagreements.csv).
+
+Who answered (who_answered.csv)
+group                   patients
+both answered           546     
+only agentic answered   0       
+only one_shot answered  0       
+neither answered        0       
+
+What each mode spent (cost.csv)
+arm       units  answered  model_calls  calls_per_patient  prompt_tokens  completion_tokens  refusals
+agentic   546    546       2318         4.25               14402964       4620120            585     
+one_shot  546    546       1106         2.03               7076944        3746766            587     
+
+What each mode was refused on (refusals.csv)
+refusal                             agentic_refusals  agentic_patients  one_shot_refusals  one_shot_patients
+submission_fields_missing           326               257               213                150              
+citation_quote_not_found            98                78                117                99               
+citation_absent                     2                 2                 130                108              
+answer_malformed                    34                29                69                 58               
+citation_quote_ambiguous            44                30                33                 26               
+malformed_arguments                 17                14                13                 10               
+answer_exists                       16                12                0                  0                
+unknown_source                      15                11                0                  0                
+argument_not_a_list                 12                11                0                  0                
+citation_malformed                  1                 1                 6                  6                
+document_absent                     6                 6                 0                  0                
+search_batch_size                   4                 2                 0                  0                
+duplicate_citations                 3                 3                 0                  0                
+read_batch_size                     3                 2                 0                  0                
+depth_requires_hysterectomy         0                 0                 2                  2                
+myometrial_invasion_quote_missing   0                 0                 2                  2                
+unresolved_conflicts_quote_missing  1                 1                 1                  1                
+duplicate_search                    1                 1                 0                  0                
+read_malformed                      1                 1                 0                  0                
+specimen_type_not_allowed           1                 1                 0                  0                
+specimen_type_quote_missing         0                 0                 1                  1                
+
+Agreement with the annotations: is there invasion (agreement_invasion.csv)
+arm                                       scored  right  wrong_value  made_up  unanswered  held_back_wrongly  accuracy             
+agentic                                   66      63     0            3        0           0                  0.955                
+one_shot                                  66      63     0            3        0           0                  0.955                
+always 'present'                          66      60     3            3        0           0                  0.909                
+only agentic right / only one_shot right  0       0                                                           McNemar exact p=1.000
+
+Agreement with the annotations: how deep (agreement_depth.csv)
+arm                                       scored  right  wrong_value  made_up  unanswered  held_back_wrongly  accuracy             
+agentic                                   66      52     3            11       0           0                  0.788                
+one_shot                                  66      53     2            11       0           0                  0.803                
+always 'less_than_50'                     66      31     24           11       0           0                  0.47                 
+only agentic right / only one_shot right  0       1                                                           McNemar exact p=1.000
+
+'right' counts a value that matches the person's mark and a 'the report does not say' that matches. 'made_up' is a value where the person marked 'the report does not say'. 'held_back_wrongly' is 'cannot tell' where the person found a value. Only patients with a mark are scored for agreement.

@@ -1,0 +1,18 @@
+{
+ "answer": {
+  "adenomyosis_relation": "present_uninvolved_by_carcinoma",
+  "confidence": "high",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "less_than_50",
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 4966,
+  "model_calls": 3,
+  "prompt_tokens": 14312,
+  "rejected_by_reason": {}
+ },
+ "unit": "TCGA-AP-A0LS"
+}

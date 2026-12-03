@@ -1,0 +1,9 @@
+patient,answer,agentic,one_shot,person_mark
+TCGA-A5-A0GR,depth,fifty_or_greater,less_than_50,less_than_50
+TCGA-DF-A2KN,invasion,cannot_be_determined,present,not annotated
+TCGA-DF-A2KN,depth,not_applicable,fifty_or_greater,not annotated
+TCGA-DF-A2KV,invasion,cannot_be_determined,present,not annotated
+TCGA-DF-A2KV,depth,not_applicable,fifty_or_greater,not annotated
+TCGA-DI-A1NN,depth,fifty_or_greater,cannot_be_determined,not annotated
+TCGA-EY-A1G7,invasion,not_identified,present,not annotated
+TCGA-EY-A1G7,depth,not_applicable,less_than_50,not annotated

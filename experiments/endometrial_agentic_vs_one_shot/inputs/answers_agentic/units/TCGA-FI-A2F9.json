@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "medium",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "less_than_50",
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 30345,
+  "model_calls": 7,
+  "prompt_tokens": 58755,
+  "rejected_by_reason": {
+   "answer_malformed": 1,
+   "citation_quote_ambiguous": 2,
+   "submission_fields_missing": 1
+  }
+ },
+ "unit": "TCGA-FI-A2F9"
+}

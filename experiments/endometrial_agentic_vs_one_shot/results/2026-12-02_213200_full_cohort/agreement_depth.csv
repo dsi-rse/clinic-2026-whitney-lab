@@ -1,0 +1,5 @@
+arm,scored,right,wrong_value,made_up,unanswered,held_back_wrongly,accuracy
+agentic,66,52,3,11,0,0,0.788
+one_shot,66,53,2,11,0,0,0.803
+always 'less_than_50',66,31,24,11,0,0,0.47
+only agentic right / only one_shot right,0,1,,,,,McNemar exact p=1.000
