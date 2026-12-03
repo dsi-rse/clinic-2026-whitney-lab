@@ -153,5 +153,7 @@ Only patient IDs, labels, counts and quote offsets are written. No report text.
   the network and the provider and are not a speed ranking.
 - **"Rejected answers"** are `recoverable_error` events in the run records: a
   submission the checker refused and the model sent again. This is read from the
-  event name; it was not checked against the OncoTrace documentation.
+  event name. On the two full 546-patient runs, counting that event gives 585 and
+  587, the same as the refusal counts in the earlier comparison tables (#67); it
+  was not checked against the OncoTrace documentation.
 - **Stability is not accuracy.** Five identical repeats can all be wrong.
