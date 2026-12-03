@@ -1,0 +1,91 @@
+{
+ "answer": {
+  "adenomyosis_relation": "present_uninvolved_by_carcinoma",
+  "confidence": "high",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "fifty_or_greater",
+  "quotes": {
+   "adenomyosis_relation": [
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 5198,
+     "source": "pathology_report",
+     "start": 5155
+    },
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 2680,
+     "source": "pathology_report",
+     "start": 2632
+    }
+   ],
+   "depth_basis": [
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 4558,
+     "source": "pathology_report",
+     "start": 4400
+    },
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 2553,
+     "source": "pathology_report",
+     "start": 2454
+    }
+   ],
+   "myometrial_invasion": [
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 4558,
+     "source": "pathology_report",
+     "start": 4420
+    },
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 4399,
+     "source": "pathology_report",
+     "start": 4344
+    }
+   ],
+   "myometrial_invasion_percent": [
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 4558,
+     "source": "pathology_report",
+     "start": 4420
+    },
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 5357,
+     "source": "pathology_report",
+     "start": 5344
+    }
+   ],
+   "specimen_type": [
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 4257,
+     "source": "pathology_report",
+     "start": 4209
+    },
+    {
+     "document": "026350F0-3203-49E5-8CCC-9DE88B2C8625",
+     "end": 1734,
+     "source": "pathology_report",
+     "start": 1557
+    }
+   ]
+  },
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 6483,
+  "model_calls": 5,
+  "prompt_tokens": 32680,
+  "rejected_answers": 2
+ },
+ "document_chars": 5697,
+ "unit": "TCGA-AJ-A3BK"
+}
