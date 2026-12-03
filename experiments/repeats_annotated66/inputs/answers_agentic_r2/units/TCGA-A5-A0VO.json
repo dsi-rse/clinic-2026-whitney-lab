@@ -1,0 +1,114 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "fifty_or_greater",
+  "quotes": {
+   "adenomyosis_relation": [],
+   "depth_basis": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1250,
+     "source": "pathology_report",
+     "start": 1226
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1278,
+     "source": "pathology_report",
+     "start": 1251
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2421,
+     "source": "pathology_report",
+     "start": 2385
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2461,
+     "source": "pathology_report",
+     "start": 2424
+    }
+   ],
+   "myometrial_invasion": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1225,
+     "source": "pathology_report",
+     "start": 1209
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 5160,
+     "source": "pathology_report",
+     "start": 5068
+    }
+   ],
+   "myometrial_invasion_percent": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2421,
+     "source": "pathology_report",
+     "start": 2385
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2461,
+     "source": "pathology_report",
+     "start": 2424
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1250,
+     "source": "pathology_report",
+     "start": 1226
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1278,
+     "source": "pathology_report",
+     "start": 1251
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1590,
+     "source": "pathology_report",
+     "start": 1536
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1613,
+     "source": "pathology_report",
+     "start": 1591
+    }
+   ],
+   "specimen_type": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2208,
+     "source": "pathology_report",
+     "start": 2139
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2266,
+     "source": "pathology_report",
+     "start": 2209
+    }
+   ]
+  },
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 39209,
+  "model_calls": 13,
+  "prompt_tokens": 180728,
+  "rejected_answers": 9
+ },
+ "document_chars": 11481,
+ "unit": "TCGA-A5-A0VO"
+}

@@ -17,6 +17,11 @@ dependencies = [
   
 ]
 
+[project.optional-dependencies]
+# Only for the pictures made by some experiments (for example
+# experiments/repeats_annotated66). The tables do not need it.
+plots = ["matplotlib~=3.10"]
+
 [dependency-groups]
 dev = [
   "ruff==0.7.2",

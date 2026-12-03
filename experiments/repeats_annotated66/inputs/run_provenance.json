@@ -1,0 +1,432 @@
+{
+ "agentic_r1": {
+  "contract_digests": [
+   "3f36a9802246174926a0879ceda851efa0478479995ffc408795233e0def8cd5"
+  ],
+  "extract_seconds": 889.3,
+  "folder_sha256": "ea63ceefe22f31e870599329aca080d36c19dde4cd77b4131b365ab6035ef428",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_agentic_r1"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_agentic_r1",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "agentic_r2": {
+  "contract_digests": [
+   "3f36a9802246174926a0879ceda851efa0478479995ffc408795233e0def8cd5"
+  ],
+  "extract_seconds": 1031.7,
+  "folder_sha256": "9481ea9db236b2709a16015dd34a502af94a1c7bff8f2ad9c4545742f467d8ec",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_agentic_r2"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_agentic_r2",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "agentic_r3": {
+  "contract_digests": [
+   "3f36a9802246174926a0879ceda851efa0478479995ffc408795233e0def8cd5"
+  ],
+  "extract_seconds": 852.9,
+  "folder_sha256": "7ccaed8390d5f7e7dcba3d2ac98fc1cd94376ab6d9e81f9f4b24446871a571d2",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_agentic_r3"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_agentic_r3",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "agentic_r4": {
+  "contract_digests": [
+   "3f36a9802246174926a0879ceda851efa0478479995ffc408795233e0def8cd5"
+  ],
+  "extract_seconds": 937.9,
+  "folder_sha256": "0b2eb70f4c7c2a76ff4cbf1c652483576946ea19f72124c996eb4f53de0129bf",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_agentic_r4"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_agentic_r4",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "agentic_r5": {
+  "contract_digests": [
+   "3f36a9802246174926a0879ceda851efa0478479995ffc408795233e0def8cd5"
+  ],
+  "extract_seconds": 868.6,
+  "folder_sha256": "5d7dad39f85c5d6d1da85bfbc67df90371c76462c42ba838682a490d183a0069",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_agentic_r5"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_agentic_r5",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "oneshot_r1": {
+  "contract_digests": [
+   "100d106323f24f1b38317f8396cbf3f46208a229b3dc479393240def59e26e19"
+  ],
+  "extract_seconds": 752.3,
+  "folder_sha256": "c9a10a82a01f8f24dfac8f3d4b068868667ad2ba86516e8c08a2631b85c151de",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_oneshot_r1"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_oneshot_r1",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "oneshot_r2": {
+  "contract_digests": [
+   "100d106323f24f1b38317f8396cbf3f46208a229b3dc479393240def59e26e19"
+  ],
+  "extract_seconds": 806.2,
+  "folder_sha256": "50cfb02991e1c047a5fe36cb9d5d1051531f8d83ca7ab4fc041dfe949466ee79",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_oneshot_r2"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_oneshot_r2",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "oneshot_r3": {
+  "contract_digests": [
+   "100d106323f24f1b38317f8396cbf3f46208a229b3dc479393240def59e26e19"
+  ],
+  "extract_seconds": 575.3,
+  "folder_sha256": "777729884a68ff254b43a67d079bb2f80e9cb265ec2b9499e1b0d8681fb453bc",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_oneshot_r3"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_oneshot_r3",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "oneshot_r4": {
+  "contract_digests": [
+   "100d106323f24f1b38317f8396cbf3f46208a229b3dc479393240def59e26e19"
+  ],
+  "extract_seconds": 831.0,
+  "folder_sha256": "cc10c697ac05773a8746adc2e019d8e6dd60d5cf12995837d2a9386a2a11fe68",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_oneshot_r4"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_oneshot_r4",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "oneshot_r5": {
+  "contract_digests": [
+   "100d106323f24f1b38317f8396cbf3f46208a229b3dc479393240def59e26e19"
+  ],
+  "extract_seconds": 684.3,
+  "folder_sha256": "38f4ffe3ddfbe4ea7bfeb0837f92c6f761e6ed291f700b848a36e352dd4d586e",
+  "group_access": {
+   "chain": [
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "."
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "runs/2026-12-01_repeat66_oneshot_r5"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "runs/2026-12-01_repeat66_oneshot_r5",
+  "patients_extracted": 66,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 66,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ }
+}

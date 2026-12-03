@@ -1,0 +1,90 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "descriptive_full_thickness",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "fifty_or_greater",
+  "quotes": {
+   "adenomyosis_relation": [],
+   "depth_basis": [
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 1664,
+     "source": "pathology_report",
+     "start": 1569
+    },
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 5555,
+     "source": "pathology_report",
+     "start": 5491
+    }
+   ],
+   "myometrial_invasion": [
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 1664,
+     "source": "pathology_report",
+     "start": 1569
+    }
+   ],
+   "myometrial_invasion_percent": [
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 1664,
+     "source": "pathology_report",
+     "start": 1569
+    },
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 5555,
+     "source": "pathology_report",
+     "start": 5491
+    },
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 1809,
+     "source": "pathology_report",
+     "start": 1667
+    },
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 12453,
+     "source": "pathology_report",
+     "start": 12301
+    },
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 6109,
+     "source": "pathology_report",
+     "start": 6061
+    }
+   ],
+   "specimen_type": [
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 1347,
+     "source": "pathology_report",
+     "start": 1307
+    },
+    {
+     "document": "1B0C95FC-7AA7-4F82-807D-85C579B6BF74",
+     "end": 5171,
+     "source": "pathology_report",
+     "start": 5143
+    }
+   ]
+  },
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 11361,
+  "model_calls": 6,
+  "prompt_tokens": 58839,
+  "rejected_answers": 2
+ },
+ "document_chars": 17875,
+ "unit": "TCGA-A5-A1OK"
+}
