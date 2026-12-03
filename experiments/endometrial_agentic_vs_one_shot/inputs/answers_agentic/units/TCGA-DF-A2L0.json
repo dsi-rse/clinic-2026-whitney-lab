@@ -1,0 +1,18 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "medium",
+  "depth_basis": "none_stated",
+  "myometrial_invasion": "cannot_be_determined",
+  "myometrial_invasion_percent": "not_applicable",
+  "specimen_type": "other_or_not_stated",
+  "status": "answered"
+ },
+ "cost": {
+  "completion_tokens": 42647,
+  "model_calls": 8,
+  "prompt_tokens": 45397,
+  "rejected_by_reason": {}
+ },
+ "unit": "TCGA-DF-A2L0"
+}

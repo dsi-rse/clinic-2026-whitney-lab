@@ -1,0 +1,116 @@
+{
+ "agentic": {
+  "contract_digests": [
+   "3d75c05160a75b389185bf60519844b561a83fb70ae724492c146a9a700ffa64"
+  ],
+  "folder_sha256": "2d44c94c45c73b4b3fafc7e195ac9b263726d1506c7d1b4651dbc55a3400d56f",
+  "group_access": {
+   "chain": [
+    {
+     "group": "wheel",
+     "group_ok": true,
+     "path": "/"
+    },
+    {
+     "group": "admin",
+     "group_ok": true,
+     "path": "/Users"
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "/Users/rebecca"
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "/Users/rebecca/clinic-2026-whitney-lab"
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "/Users/rebecca/clinic-2026-whitney-lab/runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_agentic"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_agentic",
+  "patients_extracted": 546,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 546,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ },
+ "one_shot": {
+  "contract_digests": [
+   "0ae875aa09f61ca45d1278b1d60e79df59fd5715d285033f4ad688117468f2e2"
+  ],
+  "folder_sha256": "c8a7e9630bda507d20f74dd09af4869ad31f5ca1d76c18bd06b3e758681c5103",
+  "group_access": {
+   "chain": [
+    {
+     "group": "wheel",
+     "group_ok": true,
+     "path": "/"
+    },
+    {
+     "group": "admin",
+     "group_ok": true,
+     "path": "/Users"
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "/Users/rebecca"
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "/Users/rebecca/clinic-2026-whitney-lab"
+    },
+    {
+     "group": "staff",
+     "group_ok": true,
+     "path": "/Users/rebecca/clinic-2026-whitney-lab/runs"
+    },
+    {
+     "group": "staff",
+     "group_ok": false,
+     "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_oneshot"
+    }
+   ],
+   "reachable": false
+  },
+  "oncotrace_commits": [
+   "d4b7fd32c44989d2e68d3c7790c23e33da0544b8"
+  ],
+  "oncotrace_modified": false,
+  "path": "/Users/rebecca/clinic-2026-whitney-lab/runs/2026-11-19_invasion_full_oneshot",
+  "patients_extracted": 546,
+  "providers": [
+   "Wafer"
+  ],
+  "records": 546,
+  "served_models": [
+   "z-ai/glm-5.3-flash"
+  ],
+  "server_starts": [],
+  "server_starts_known": false,
+  "units_without_contract": 0
+ }
+}
