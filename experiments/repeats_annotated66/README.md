@@ -97,10 +97,20 @@ PYTHONPATH=src python experiments/repeats_annotated66/extract_answers.py \
 
 ## Current results
 
-**Use `results/2026-12-02_211543_repeats/`.** It was made by the bare command above
-from the committed inputs, on a clean checkout (commit `303af3a`, no uncommitted
+**Use `results/2026-12-02_211644_repeats/`.** It was made by the bare command above
+from the committed inputs, on a clean checkout (commit `199c631`, no uncommitted
 files). `make check-provenance` reports 1 record checked and 0 problems, with notes
 that the run folders are not shared and that no job log was kept.
+
+Earlier attempt, kept as evidence: `results/2026-12-02_211543_repeats/` (commit
+`303af3a`) was made before the always-guess reference rows were added to
+`summary_correct.csv`. Its `per_patient.csv`, `summary_consistency.csv`,
+`summary_cost.csv`, `changed_answers.csv` and the model rows of `summary_correct.csv`
+are identical to the current ones (checked with `cmp` for `per_patient.csv`; the rest
+by reading both sets of files, not by committed code).
+
+Do not compare a rerun with the earlier folder: the files differ. Compare with the
+current one.
 
 ## What is in this experiment
 
