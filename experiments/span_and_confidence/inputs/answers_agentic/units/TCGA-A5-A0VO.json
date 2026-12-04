@@ -1,0 +1,90 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "fifty_or_greater",
+  "quotes": {
+   "adenomyosis_relation": [],
+   "depth_basis": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2421,
+     "source": "pathology_report",
+     "start": 2385
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2461,
+     "source": "pathology_report",
+     "start": 2424
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1315,
+     "source": "pathology_report",
+     "start": 1251
+    }
+   ],
+   "myometrial_invasion": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1250,
+     "source": "pathology_report",
+     "start": 1188
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 5258,
+     "source": "pathology_report",
+     "start": 5068
+    }
+   ],
+   "myometrial_invasion_percent": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1315,
+     "source": "pathology_report",
+     "start": 1251
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1278,
+     "source": "pathology_report",
+     "start": 1226
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 5256,
+     "source": "pathology_report",
+     "start": 5185
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 1613,
+     "source": "pathology_report",
+     "start": 1536
+    }
+   ],
+   "specimen_type": [
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 2265,
+     "source": "pathology_report",
+     "start": 2139
+    },
+    {
+     "document": "6ABBA2C9-8920-4785-BFAB-40E560D2DBE6",
+     "end": 927,
+     "source": "pathology_report",
+     "start": 838
+    }
+   ]
+  },
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "document_chars": 11481,
+ "unit": "TCGA-A5-A0VO"
+}

@@ -1,0 +1,68 @@
+# Headline counts (both runs and all fields together unless it says otherwise)
+answers with a marked span: 512
+largest difference between the two coverage averages, any run and field: 0.024
+answers whose two coverages differ by more than 0.2: 13 of 512
+answers quoting more than the over-quote cutoff: 22 of 512
+smallest and largest useful share of the quotes, over runs and fields: 0.38 and 0.60
+smallest and largest average quote length in characters: 78 and 186
+confidence given across 654 answers: high 626, medium 28, low 0
+fabricated answers: 67 of 654
+fabricated answers by field: myometrial_invasion 6, myometrial_invasion_percent 22, depth_basis 12, adenomyosis_relation 25, specimen_type 2
+
+# Left out of every table below (patients annotated, per run)
+agentic: not answered 0, field without a person value 3
+one_shot: not answered 0, field without a person value 3
+
+# Span scores per run and field (averages over answers that have a marked span)
+run       field                        with_marked_span  any_hit  all_hit  mean_coverage  char_coverage  precision  mean_span_precision  n_no_quote  quoted_chars  n_pred
+agentic   myometrial_invasion          66                0.91     0.80     0.81           0.81           0.45       0.46                 0           131.89        1.52  
+agentic   myometrial_invasion_percent  54                0.93     0.85     0.84           0.84           0.48       0.46                 0           151.93        1.87  
+agentic   depth_basis                  48                0.85     0.79     0.78           0.77           0.44       0.43                 0           141.85        1.58  
+agentic   adenomyosis_relation         24                1.00     1.00     0.99           0.99           0.60       0.64                 0           77.58         1.46  
+agentic   specimen_type                64                0.88     0.64     0.70           0.67           0.53       0.53                 0           101.58        1.53  
+one_shot  myometrial_invasion          66                0.91     0.83     0.83           0.83           0.38       0.40                 0           164.86        1.80  
+one_shot  myometrial_invasion_percent  54                0.94     0.91     0.91           0.91           0.45       0.43                 0           185.89        2.15  
+one_shot  depth_basis                  48                0.90     0.81     0.83           0.82           0.44       0.45                 0           152.08        1.67  
+one_shot  adenomyosis_relation         24                1.00     1.00     0.96           0.96           0.53       0.59                 0           98.75         1.54  
+one_shot  specimen_type                64                0.94     0.72     0.75           0.73           0.52       0.54                 0           127.72        1.70  
+
+# Where the two coverages differ by more than 0.2, and over-quoting
+run       field                        max_coverage_gap  gap_over_threshold  over_quoted  without_marked_span  quoted_chars_when_no_span
+agentic   myometrial_invasion          0.30              2                   0            0                    -                        
+agentic   myometrial_invasion_percent  0.23              1                   0            12                   189.42                   
+agentic   depth_basis                  0.11              0                   2            17                   124.24                   
+agentic   adenomyosis_relation         0.00              0                   1            42                   6.95                     
+agentic   specimen_type                0.44              4                   4            0                    -                        
+one_shot  myometrial_invasion          0.30              2                   2            0                    -                        
+one_shot  myometrial_invasion_percent  0.12              0                   0            12                   189.25                   
+one_shot  depth_basis                  0.17              0                   1            17                   156.29                   
+one_shot  adenomyosis_relation         0.00              0                   4            42                   9.14                     
+one_shot  specimen_type                0.34              4                   8            0                    -                        
+
+# Confidence outcomes and mean scores per run and field
+run       field                        answers  confidence_high  confidence_medium  confidence_low  correct_value  correct_abstain  wrong_value  fabricated  abstained_wrong  share_right
+agentic   myometrial_invasion          66       63               3                  0               63             0                0            3           0                0.95       
+agentic   myometrial_invasion_percent  66       63               3                  0               52             0                3            11          0                0.79       
+agentic   depth_basis                  65       63               2                  0               34             3                22           6           0                0.57       
+agentic   adenomyosis_relation         66       63               3                  0               3              45               2            13          3                0.73       
+agentic   specimen_type                64       61               3                  0               63             0                0            1           0                0.98       
+one_shot  myometrial_invasion          66       63               3                  0               63             0                0            3           0                0.95       
+one_shot  myometrial_invasion_percent  66       63               3                  0               53             0                2            11          0                0.80       
+one_shot  depth_basis                  65       63               2                  0               34             3                22           6           0                0.57       
+one_shot  adenomyosis_relation         66       63               3                  0               4              44               2            12          4                0.73       
+one_shot  specimen_type                64       61               3                  0               63             0                0            1           0                0.98       
+
+run       field                        mean_score  mean_score_without_cap  mean_score_symmetric  capped_answers
+agentic   myometrial_invasion          1.70        1.70                    1.81                  0             
+agentic   myometrial_invasion_percent  0.61        0.61                    1.16                  0             
+agentic   depth_basis                  -0.62       -0.62                   0.29                  0             
+agentic   adenomyosis_relation         0.27        0.29                    0.90                  1             
+agentic   specimen_type                1.80        1.87                    1.91                  4             
+one_shot  myometrial_invasion          1.67        1.70                    1.81                  2             
+one_shot  myometrial_invasion_percent  0.67        0.67                    1.20                  0             
+one_shot  depth_basis                  -0.65       -0.65                   0.28                  0             
+one_shot  adenomyosis_relation         0.39        0.39                    0.92                  0             
+one_shot  specimen_type                1.74        1.87                    1.91                  8             
+
+# Answers with a coverage gap over 0.2: 13 (see coverage_gaps.csv)
+# Fabricated answers, all runs and fields together: 67

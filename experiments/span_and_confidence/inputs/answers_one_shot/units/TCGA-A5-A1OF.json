@@ -1,0 +1,96 @@
+{
+ "answer": {
+  "adenomyosis_relation": "not_mentioned",
+  "confidence": "high",
+  "depth_basis": "explicit_fraction_or_percentage",
+  "myometrial_invasion": "present",
+  "myometrial_invasion_percent": "less_than_50",
+  "quotes": {
+   "adenomyosis_relation": [],
+   "depth_basis": [
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 968,
+     "source": "pathology_report",
+     "start": 945
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 995,
+     "source": "pathology_report",
+     "start": 969
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 1397,
+     "source": "pathology_report",
+     "start": 1321
+    }
+   ],
+   "myometrial_invasion": [
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 944,
+     "source": "pathology_report",
+     "start": 917
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 968,
+     "source": "pathology_report",
+     "start": 945
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 3441,
+     "source": "pathology_report",
+     "start": 3357
+    }
+   ],
+   "myometrial_invasion_percent": [
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 968,
+     "source": "pathology_report",
+     "start": 945
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 995,
+     "source": "pathology_report",
+     "start": 969
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 1397,
+     "source": "pathology_report",
+     "start": 1321
+    }
+   ],
+   "specimen_type": [
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 657,
+     "source": "pathology_report",
+     "start": 595
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 2298,
+     "source": "pathology_report",
+     "start": 2251
+    },
+    {
+     "document": "C0A753A3-5202-4DD2-948E-2921AFBCB3BC",
+     "end": 2759,
+     "source": "pathology_report",
+     "start": 2718
+    }
+   ]
+  },
+  "specimen_type": "hysterectomy",
+  "status": "answered"
+ },
+ "document_chars": 6080,
+ "unit": "TCGA-A5-A1OF"
+}
