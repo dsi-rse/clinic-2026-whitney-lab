@@ -1,97 +1,101 @@
 # Whitney Lab clinical extraction benchmark
 
-Evaluate how reliably [OncoTrace](https://github.com/uchicago-dsi/oncotrace)
+Evaluate how reliably [OncoTrace](https://github.com/dsi-rse/oncotrace)
 extracts clinical labels from pathology reports, whether its citations support
 those labels, and what retrieval adds compared with reading the whole record.
-We start with TCGA endometrial cancer reports; RadGraph is a possible additional
-dataset later in the quarter.
+We use TCGA endometrial cancer reports and one label: how deep the tumor invades
+the uterine wall (myometrial invasion).
 
-## Getting started
+The repository holds the task definition, reference annotations, run configs,
+and one folder per experiment with its analysis code and result tables. OncoTrace
+itself (the extraction tool) is a separate repository; this one measures it.
 
-1. Follow [student setup](docs/student-setup.md) for Claude Code, both skills
-   collections, and one Python 3.12 environment for analysis and the OncoTrace client.
-   Follow the [clinic Python guidelines](docs/PYTHON_DEVELOPMENT_GUIDELINES.md)
-   and set `DATA_DIR` in your ignored `.env`.
-2. Follow [OncoTrace's synthetic first-run recipe](https://github.com/uchicago-dsi/oncotrace#getting-started),
-   reusing that client environment. Each student runs the smoke test and inspects
-   their own three patient records in [TraceView](docs/student-setup.md#run-traceview).
-   Use the [shared weights](docs/student-setup.md#shared-model-weights) when serving;
-   check access from your own account.
-3. Use [config/endometrial.yaml](config/endometrial.yaml) for your endometrial run.
-   It points to the [shared report store and roster](docs/student-setup.md#shared-endometrial-data),
-   readable by `__oncotrace`, and attaches to the lab's GLM-5.3-Flash server.
-   If the cluster is unavailable, build the same data on your own machine with
-   [local data](docs/local-data.md).
-   Update the input paths in older personal configs and obtain the active server's
-   endpoint/job details from the mentor. Follow [OncoTrace's running guide](https://github.com/uchicago-dsi/oncotrace/blob/main/docs/running.md)
-   for validation, running on the server's compute node, and producing outputs.
-4. Give your run its own output directory. Check progress against the roster;
-   546 records can include unanswered cases. Start analysis while the run proceeds.
+## Contributors
 
-The clinic config has no serving block: use an existing endpoint rather than
-`--serve`. A different model or dataset path requires a personal config.
+| Name | GitHub | Role |
+|---|---|---|
+| Kaden Hyatt | [@Nedak23](https://github.com/Nedak23) | Student |
+| Helena Wu | [@nicebucket](https://github.com/nicebucket) | Student |
+| Yuxuan Gou | [@Xuanxuan-zi](https://github.com/Xuanxuan-zi) | Student |
+| Matthew Rossi | [@ross-i](https://github.com/ross-i) | Contributor |
+| Anna Woodard | [@annawoodard](https://github.com/annawoodard) | Mentor |
+| Mariam Hassan | [@marihassan](https://github.com/marihassan) | Earlier contributor |
 
-## Running on OpenRouter
+Mariam Hassan built the initial endometrial adaptation and made the first 50
+annotations (see [docs/endometrial-data.md](docs/endometrial-data.md)).
 
-Use this on your laptop, or whenever the cluster is down. OpenRouter is a paid
-service that hosts GLM-5.3-Flash, the model the cluster runs, so no GPU is
-needed. The TCGA reports are public, so sending them there is allowed.
+## Prerequisites
 
-1. Build the data once: `bash scripts/endometrial_data/download.sh`
-   (see [local data](docs/local-data.md)).
-2. Your mentor sends you your own OpenRouter key. Copy `.env.example` to `.env`,
-   paste the key after `OPENROUTER_API_KEY=`, run `chmod 600 .env`, and delete
-   the message that carried the key. Never commit the key or post it anywhere.
-3. Get an OncoTrace clone at its current `main` (it has to include the
-   `endpoint` setting) and a Python environment with `httpx`, `pydantic` and
-   `pyyaml`, as in OncoTrace's `envs/oncotrace-client.yml`.
-4. From this repo's root:
+Some steps need access that a fresh clone does not give you. Ask the mentor for it.
 
-   ```bash
-   set -a; source .env; set +a
-   PYTHONPATH=~/oncotrace python -m oncotrace.runner extract \
-     --config config/endometrial_openrouter.yaml \
-     --output runs/<YYYY-MM-DD>_<experiment>_<arm>
-   ```
+| What | Needed for | Without it |
+|---|---|---|
+| The OncoTrace repository, [dsi-rse/oncotrace](https://github.com/dsi-rse/oncotrace) (private) | Running extractions, and the analyses in `contract_guidelines`, `endometrial_agentic_vs_one_shot`, `endometrial_determinism`, `endometrial_failure_modes`, `evidence_buckets` and `evidence_following`, which import OncoTrace's code | Lint, tests and the other analyses still run |
+| A DSI cluster account in the `__oncotrace` group | The shared report store, model weights, GPU server and run folders under `/net/spaces/annawoodard/oncotrace/` | Rebuild the report store from public data with `scripts/endometrial_data/download.sh` |
+| An OpenRouter key, from the mentor | Running extractions without the cluster | Use the cluster |
 
-   For a quick try, copy the config and point its `roster` at a CSV with a
-   `unit` column listing a few patients.
+## Repository layout
 
-[config/endometrial_openrouter.yaml](config/endometrial_openrouter.yaml) is
-[config/endometrial.yaml](config/endometrial.yaml) with the changes marked
-`CHANGED`: the local data paths, OpenRouter's address and key variable, its name
-for the model, and one pinned provider. Every request goes to that one provider
-so all answers come from the same copy of the model; each unit record names the
-provider that answered. A 50-patient agentic run costs about $0.15 there:
-the token counts per patient in
-[the full-cohort baseline](experiments/endometrial_agentic_vs_one_shot/results/baseline/totals.csv)
-times the provider's price on 16 November 2026.
+```text
+.
+├── README.md                 this file
+├── AGENTS.md, CLAUDE.md      rules for coding agents (and people) working here
+├── Dockerfile                analysis environment (see "Environment")
+├── environment.yml           the same environment for the cluster, with micromamba
+├── pyproject.toml            Python package, pinned dependencies, ruff rules
+├── Makefile                  one target per analysis, plus lint and test
+├── annotations/              reference labels for 66 patients
+├── config/                   OncoTrace run configs (cluster and OpenRouter)
+├── tasks/                    the task contract: what OncoTrace is asked to extract
+├── docs/                     data sources, setup, and the CAP protocol mapping
+├── experiments/<name>/       one experiment each: README, code, inputs, results
+├── scripts/                  repo-wide scripts: provenance check, data download
+├── src/oncotrace_bench/      shared helpers that experiments import
+├── tests/                    unit tests for the shared helpers
+└── notebooks/                short exploratory notebooks (none yet)
+```
 
-Results from OpenRouter are not the same as results from the cluster: the
-provider runs its own compressed copy of the model on its own software. Say
-which one you used when you compare runs. Run folders stay on your machine, out
-of Git (`runs/` is ignored); copy them to the shared workspace when the cluster
-is back (see "Reproducibility" in [AGENTS.md](AGENTS.md)).
+### Non-code files
 
-## Endometrial starting point
+| File | What it is | Where it came from | How it is used |
+|---|---|---|---|
+| [tasks/endo_myometrial_invasion.yaml](tasks/endo_myometrial_invasion.yaml) | The task contract: the question, the allowed answers (CAP's wording), and the rules for evidence | Mariam Hassan's adaptation, rewritten by the team (see [docs/cap-mapping.md](docs/cap-mapping.md)) | Every run config points to it |
+| [tasks/endo_tumor_count.yaml](tasks/endo_tumor_count.yaml) | Draft task contract that counts how many separate tumors a report describes (issue #50) | Team | Not yet used by a committed experiment |
+| [annotations/endo_myometrial_invasion/](annotations/endo_myometrial_invasion/) | One JSON file per patient (66): the human answer for invasion and depth, with quoted evidence from the report | Saved from TraceView, OncoTrace's review tool. 50 by Mariam Hassan (a medical student), 16 by Helena Wu | The reference that runs are compared against |
+| [config/endometrial.yaml](config/endometrial.yaml) | Run config for the cluster: data paths, model, task | Team | `python -m oncotrace.runner extract --config ...` |
+| [config/endometrial_openrouter.yaml](config/endometrial_openrouter.yaml) | The same config for OpenRouter, with the changes marked `CHANGED` | Team | See "Running on OpenRouter" |
+| `experiments/*/` configs, rosters, inputs | Each experiment's own configs (`*.yaml`), patient lists (`roster*.csv`), and edited-report specs | Team | Listed and explained in each experiment's README |
+| `experiments/*/results/` | Result tables (CSV), a summary or report, and `provenance.json` saying what made them | Written by that experiment's scripts | Cited by the experiment's README and PR |
+| [.env.example](.env.example) | Template for your ignored `.env`: `DATA_DIR` and your OpenRouter key | Team | Copy to `.env` |
+| [docs/](docs/) | [student-setup.md](docs/student-setup.md) (cluster setup), [endometrial-data.md](docs/endometrial-data.md) and [local-data.md](docs/local-data.md) (data), [cap-mapping.md](docs/cap-mapping.md) (CAP protocol to task contract), [task-contract-guidelines.md](docs/task-contract-guidelines.md) (how to write a task contract), [PYTHON_DEVELOPMENT_GUIDELINES.md](docs/PYTHON_DEVELOPMENT_GUIDELINES.md) (clinic Python rules) | Team and clinic template | Reference |
+| [Dockerfile](Dockerfile), [.dockerignore](.dockerignore) | The Docker image, and what stays out of it (`.env`, data, runs) | Team | See "Running in Docker" |
+| [environment.yml](environment.yml) | The same environment for micromamba on the cluster | Team | See "Environment" |
+| [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) | VS Code dev container built from the Dockerfile | Clinic template, updated | "Reopen in Container" in VS Code |
+| [.pre-commit-config.yaml](.pre-commit-config.yaml) | The lint hooks: ruff (pinned 0.7.2), formatting, whitespace, YAML and file-size checks | Clinic template | `make lint`, and on every commit after `pre-commit install` |
+| [.gitattributes](.gitattributes), [.gitignore](.gitignore) | Line-ending settings, and what Git ignores (`.env`, `data/`, `runs/`, caches) | Clinic template and team | Git |
+| [.github/](.github/) | Issue and experiment-PR templates, and the CI workflow that runs lint and tests | Clinic template and team | GitHub |
+| [.claude/skills/whitney-lab-pr-review/](.claude/skills/whitney-lab-pr-review/) | A coding-agent skill for reviewing experiment PRs | Matthew Rossi | `/whitney-lab-pr-review` in Claude Code |
+| [DataPolicy.md](DataPolicy.md), [LICENSE](LICENSE) | Clinic data policy and the license | Clinic template | Reference |
+| [agents.local.example.md](agents.local.example.md) | Template for personal agent preferences | Team | Copy to ignored `agents.local.md` |
 
-[Mariam Hassan](https://github.com/marihassan) developed the initial adaptation
-and annotated 50 patients. Her authorship is preserved in the imported Git history.
-See [the import record](docs/endometrial-data.md) for source commits, input paths,
-and reference limitations.
+## Data
 
-| Artifact | Location |
-|---|---|
-| Myometrial-invasion task | [tasks/endo_myometrial_invasion.yaml](tasks/endo_myometrial_invasion.yaml) |
-| Protocol definitions | [CAP mapping](docs/cap-mapping.md) |
-| Reference annotations | [annotations/endo_myometrial_invasion/](annotations/endo_myometrial_invasion/) |
-| Run config | [config/endometrial.yaml](config/endometrial.yaml) |
+| Data | Source | Access |
+|---|---|---|
+| TCGA-UCEC pathology reports: 546 patients, OCR text of the scanned reports | [NCI Genomic Data Commons](https://portal.gdc.cancer.gov/projects/TCGA-UCEC) (open access); OCR from [TCGA-Reports, Kefeli & Tatonetti, *Patterns* 2024](https://doi.org/10.1016/j.patter.2024.100933) | Public. Shared copy on the DSI cluster, or rebuild it with `scripts/endometrial_data/download.sh` |
+| Reference annotations (66 patients) | Made by hand in TraceView, in this repo | Committed in `annotations/` |
+| CAP Endometrium protocol (the answer categories) | [College of American Pathologists](https://www.cap.org/protocols-and-guidelines/cancer-reporting-tools/cancer-protocol-templates) | Public; version used is in [docs/cap-mapping.md](docs/cap-mapping.md) |
+| OncoTrace run folders (model answers) | Made by running OncoTrace with a config here | Not in Git. Shared on the cluster under `/net/spaces/annawoodard/oncotrace/workspaces/` (group `__oncotrace`) |
 
-Reports and run outputs stay outside Git. Annotations contain saved evidence
-excerpts from the TCGA reports. These 50 medical-student annotations are a
-reference for development, with 45 from one tissue source site; they are not an
-independently adjudicated test set. Keep invasion, depth, clinical indeterminacy,
-and pipeline noncompletion separate in evaluation.
+Details: [docs/endometrial-data.md](docs/endometrial-data.md) (source commits,
+shared paths, checksums, limitations) and [docs/local-data.md](docs/local-data.md)
+(rebuilding the store from public data, step by step). Reports and run outputs
+stay out of Git; `data/` and `runs/` are ignored.
+
+The 50 annotations from Mariam Hassan are a reference for development, with 45
+from one tissue source site; they are not an independently adjudicated test set.
+Keep invasion, depth, clinical indeterminacy, and pipeline non-completion separate
+in evaluation.
 
 ## Scoring spans and confidence
 
@@ -243,24 +247,212 @@ The confidence table is a parameter; the other choices are one-line changes.
 
 Run the tests with `python3 -m pytest tests/test_metrics.py`.
 
-## Working here
+## Environment
 
-Each experiment is a self-contained folder in `experiments/<name>/`. Only general
-helpers that teammates can reuse go in `src/oncotrace_bench/`; other command-line
-scripts go in `scripts/`, and short exploratory notebooks in `notebooks/`. Keep code readable,
-review it with the TA or mentor, and document runnable scripts. General extraction
-improvements belong in OncoTrace; dataset-specific analysis belongs here.
+There are two ways to get the same Python 3.12 environment. Dependencies and
+their versions are in [pyproject.toml](pyproject.toml).
 
-Every result folder records what made it, as `provenance.json` written by
-`oncotrace_bench.provenance.build()`. Before opening a PR, run
-`make check-provenance` ([scripts/check_provenance.py](scripts/check_provenance.py))
-to check those records. See "Experiments and provenance" in
-[AGENTS.md](AGENTS.md).
+- **Docker** (any machine; this is what the final submission is checked with):
+  see "Running in Docker" below.
+- **Cluster** (micromamba, as the clinic guidelines ask), inside a CPU Slurm
+  allocation from the repo root:
 
-Read [AGENTS.md](AGENTS.md) before using a coding agent. Copy
-`agents.local.example.md` to ignored `agents.local.md` for personal preferences.
-Student-written code requires permission before an agent changes it.
+  ```bash
+  export MAMBA_ROOT_PREFIX="$WORKSPACE/micromamba"
+  micromamba create -y -p "$WORKSPACE/envs/clinic-client" -f environment.yml
+  ```
 
-Experiments live in [experiments/](experiments/). Start with
-[endometrial_failure_modes](experiments/endometrial_failure_modes/README.md): why OncoTrace
-sometimes gives no answer, and whether its confidence tells us anything.
+  This environment also runs the OncoTrace client. See
+  [docs/student-setup.md](docs/student-setup.md) for the full setup (Claude Code,
+  shared model weights, TraceView).
+
+Copy `.env.example` to `.env` and fill it in. Scripts read these locations
+through `oncotrace_bench.settings` instead of hard-coding paths:
+
+| Variable | What it points to | Default |
+|---|---|---|
+| `DATA_DIR` | The report store and roster, in `<DATA_DIR>/endometrial/` | `./data/` (on the cluster, `/net/spaces/annawoodard/oncotrace/data`) |
+| `WORKSPACE_DIR` | The shared workspace whose `runs/` folder an analysis reads | none; e.g. `/net/spaces/annawoodard/oncotrace/workspaces/khyatt` |
+| `ONCOTRACE_REPO` | Your OncoTrace clone | `~/oncotrace` |
+| `OPENROUTER_API_KEY` | Your OpenRouter key (see "Running on OpenRouter") | none |
+
+## Running in Docker
+
+```bash
+git clone https://github.com/dsi-rse/clinic-2026-whitney-lab.git
+cd clinic-2026-whitney-lab
+docker build -t oncotrace-bench .
+docker run --rm -it -v "$PWD":/project oncotrace-bench
+```
+
+The last command opens a shell in the container with the repo at `/project`.
+On Linux, add `--user "$(id -u):$(id -g)"` so files the container writes belong
+to you. Inside it:
+
+```bash
+make lint    # ruff and the other pre-commit checks
+make test    # unit tests
+make unresolved-conflicts   # an analysis that needs only the committed annotations
+```
+
+`make unresolved-conflicts` writes a new timestamped folder under
+`experiments/unresolved_conflicts/results/`; its tables should match those of
+any earlier folder made from the same annotation files.
+
+You can also skip the shell: `docker run --rm oncotrace-bench make test` runs
+the tests on the copy of the repo inside the image. To develop in the same
+image from VS Code, use "Reopen in Container" (see `.devcontainer/`).
+
+The other analyses read OncoTrace run folders, which are not in Git, and some
+import OncoTrace (see "Prerequisites"). Mount the workspace that holds the runs
+(and your OncoTrace clone, if needed) and point the settings at them, for example:
+
+```bash
+docker run --rm -it -v "$PWD":/project \
+  -v /net/spaces/annawoodard/oncotrace/workspaces/khyatt:/workspace -e WORKSPACE_DIR=/workspace \
+  -v ~/oncotrace:/oncotrace -e ONCOTRACE_REPO=/oncotrace \
+  oncotrace-bench
+make temperature
+```
+
+Each experiment's README gives its exact command and which tables should come
+out identical.
+
+**What Docker does not cover.** Running OncoTrace itself needs the OncoTrace
+repository and either the lab's GPU server on the cluster or an OpenRouter key
+(see below). Those runs cannot be reproduced bit for bit: a language model's
+output can change between runs. That is why the run folders are kept on the
+shared drive and every result folder records them in `provenance.json`.
+
+## Running OncoTrace on the cluster
+
+1. Follow [student setup](docs/student-setup.md) for Claude Code, both skills
+   collections, and one Python 3.12 environment for analysis and the OncoTrace client.
+   Follow the [clinic Python guidelines](docs/PYTHON_DEVELOPMENT_GUIDELINES.md)
+   and set `DATA_DIR` in your ignored `.env`.
+2. Follow [OncoTrace's synthetic first-run recipe](https://github.com/dsi-rse/oncotrace#getting-started),
+   reusing that client environment. Each student runs the smoke test and inspects
+   their own three patient records in [TraceView](docs/student-setup.md#run-traceview).
+   Use the [shared weights](docs/student-setup.md#shared-model-weights) when serving;
+   check access from your own account.
+3. Use [config/endometrial.yaml](config/endometrial.yaml) for your endometrial run.
+   It points to the [shared report store and roster](docs/student-setup.md#shared-endometrial-data),
+   readable by `__oncotrace`, and attaches to the lab's GLM-5.3-Flash server.
+   If the cluster is unavailable, build the same data on your own machine with
+   [local data](docs/local-data.md).
+   Update the input paths in older personal configs and obtain the active server's
+   endpoint/job details from the mentor. Follow [OncoTrace's running guide](https://github.com/dsi-rse/oncotrace/blob/main/docs/running.md)
+   for validation, running on the server's compute node, and producing outputs.
+4. Give your run its own output directory. Check progress against the roster;
+   546 records can include unanswered cases. Start analysis while the run proceeds.
+
+The clinic config has no serving block: use an existing endpoint rather than
+`--serve`. A different model or dataset path requires a personal config.
+
+## Running on OpenRouter
+
+Use this on your laptop, or whenever the cluster is down. OpenRouter is a paid
+service that hosts GLM-5.3-Flash, the model the cluster runs, so no GPU is
+needed. The TCGA reports are public, so sending them there is allowed.
+
+1. Build the data once: `bash scripts/endometrial_data/download.sh`
+   (see [local data](docs/local-data.md)).
+2. Your mentor sends you your own OpenRouter key. Copy `.env.example` to `.env`,
+   paste the key after `OPENROUTER_API_KEY=`, run `chmod 600 .env`, and delete
+   the message that carried the key. Never commit the key or post it anywhere.
+3. Get an OncoTrace clone at its current `main` (it has to include the
+   `endpoint` setting) and a Python environment with `httpx`, `pydantic` and
+   `pyyaml`, as in OncoTrace's `envs/oncotrace-client.yml`.
+4. From this repo's root:
+
+   ```bash
+   set -a; source .env; set +a
+   PYTHONPATH=~/oncotrace python -m oncotrace.runner extract \
+     --config config/endometrial_openrouter.yaml \
+     --output runs/<YYYY-MM-DD>_<experiment>_<arm>
+   ```
+
+   For a quick try, copy the config and point its `roster` at a CSV with a
+   `unit` column listing a few patients.
+
+[config/endometrial_openrouter.yaml](config/endometrial_openrouter.yaml) is
+[config/endometrial.yaml](config/endometrial.yaml) with the changes marked
+`CHANGED`: the local data paths, OpenRouter's address and key variable, its name
+for the model, and one pinned provider. Every request goes to that one provider
+so all answers come from the same copy of the model; each unit record names the
+provider that answered. A 50-patient agentic run costs about $0.15 there:
+the token counts per patient in
+[the full-cohort baseline](experiments/endometrial_agentic_vs_one_shot/results/baseline/totals.csv)
+times the provider's price on 16 November 2026.
+
+Results from OpenRouter are not the same as results from the cluster: the
+provider runs its own compressed copy of the model on its own software. Say
+which one you used when you compare runs. Run folders stay on your machine, out
+of Git (`runs/` is ignored); copy them to the shared workspace when the cluster
+is back (see "Reproducibility" in [AGENTS.md](AGENTS.md)).
+
+## Experiments
+
+Each experiment is a self-contained folder with a README that states the
+question, how it was run, the findings, and how to rerun the analysis. Start
+with [endometrial_failure_modes](experiments/endometrial_failure_modes/README.md).
+
+| Experiment | Question | Rerun the analysis |
+|---|---|---|
+| [endometrial_failure_modes](experiments/endometrial_failure_modes/README.md) | Why does OncoTrace sometimes give no answer, and does its confidence mean anything? | `make endometrial-failure-modes RUN=... LABEL=...` |
+| [endometrial_agentic_vs_one_shot](experiments/endometrial_agentic_vs_one_shot/README.md) | Does searching the report in pieces (agentic) beat reading it whole (one_shot)? | see its README |
+| [endometrial_baseline_full](experiments/endometrial_baseline_full/README.md) | How often does OncoTrace answer on all 546 patients, and at what cost? | see its README |
+| [endometrial_determinism](experiments/endometrial_determinism/README.md) | Do repeated identical runs give the same answers? | `experiments/endometrial_determinism/run_analysis.sh` |
+| [evidence_following](experiments/evidence_following/README.md) | Does the answer follow the report text, or a prior? | `make evidence-following`, `make issue13-contracts` |
+| [temperature](experiments/temperature/README.md) | Does sampling temperature change the answers? | `make temperature` |
+| [definite_disagreements](experiments/definite_disagreements/README.md) | When OncoTrace disagrees with a definite annotation, who is right? | `make definite-disagreements` |
+| [unresolved_conflicts](experiments/unresolved_conflicts/README.md) | How do the annotations handle conflicting statements in a report? | `make unresolved-conflicts` |
+| [openrouter_providers](experiments/openrouter_providers/README.md) | Which OpenRouter provider of the model should students pin? | see its README |
+| [issue42_depth_rules](experiments/issue42_depth_rules/README.md) | Do two new depth rules in the task contract fix the disagreements traced to it? | see its README |
+| [contract_guidelines](experiments/contract_guidelines/README.md) | Do written guidelines help a coding agent revise a task contract well? | see its README |
+| [evidence_buckets](experiments/evidence_buckets/README.md) | Can each answer say how well the report supports it, so only shaky answers go to a person? | `make evidence-buckets ARGS=...` |
+
+Shell scripts that serve the model or loop over arms (`run_*.sh`, `*.sbatch`)
+use `set -euo pipefail`. Where one failed arm or patient should not stop the
+others, the script says so explicitly (`|| rc=$?`, `|| true`, with a comment)
+and exits non-zero at the end if any arm failed; check each arm's log either way.
+
+## Exceptions to the clinic coding standard
+
+These follow the project's own rules in [AGENTS.md](AGENTS.md) and conflict
+with a line of the clinic standard. Each is deliberate.
+
+| Standard | Where this repo differs | Why |
+|---|---|---|
+| No `subprocess` without permission | [src/oncotrace_bench/provenance.py](src/oncotrace_bench/provenance.py) and [scripts/check_provenance.py](scripts/check_provenance.py) call `git` (read-only); [experiments/endometrial_determinism/analyze_repeats.py](experiments/endometrial_determinism/analyze_repeats.py) calls Slurm's `sacct` (read-only); [tests/test_provenance.py](tests/test_provenance.py) builds throwaway git repos | Every result folder must record the exact commit and uncommitted files that made it (AGENTS.md, "Experiments and provenance"), and Python has no standard-library way to ask git or Slurm. Arguments are fixed, never user input |
+| No dates in file names | `results/<YYYY-MM-DD_HHMMSS>[_label]/` folders, and run folders named `<date>_<experiment>_<arm>` | AGENTS.md requires a new timestamped folder for every result, so earlier results are never overwritten |
+| Relative paths | Run configs (`config/endometrial.yaml`, `experiments/*/configs/*.yaml`) name absolute paths on the DSI cluster | OncoTrace reads these configs on the cluster, where the shared data, weights and run folders live at those paths. Python scripts take their locations from `.env` instead (see "Environment") |
+| Bash scripts end in `.sh` | Two Slurm batch scripts end in `.sbatch` | They are submitted with `sbatch`, not run directly; the extension says so. Both follow the other bash rules |
+
+## Development process
+
+- **Issues first.** Each piece of work starts as a GitHub issue, using the
+  [clinic task template](.github/ISSUE_TEMPLATE/clinic-task.md).
+- **One branch per issue**, named for the author and topic, usually with the
+  issue number (for example `yuxuang/issue17-determinism`,
+  `hw/unresolved_conflicts`), opened as a pull request against `main`. Experiment PRs use the
+  [experiment template](.github/PULL_REQUEST_TEMPLATE/experiment.md):
+  findings, design, and results at the top.
+- **Review before merge.** The mentor or TA reviews each PR, rerunning the
+  analysis from a fresh clone. CI runs lint and tests on every PR.
+- **Provenance.** Every result folder holds a `provenance.json` written by
+  `oncotrace_bench.provenance.build()`, recording the code, inputs, and runs
+  that made it. Run `make check-provenance` before opening a PR
+  ([scripts/check_provenance.py](scripts/check_provenance.py)).
+- **Where code goes.** Experiment code stays in its experiment's folder. Only
+  general helpers that teammates reuse go in `src/oncotrace_bench/`; other
+  command-line scripts go in `scripts/` ([scripts/README.md](scripts/README.md)).
+  General extraction improvements belong in OncoTrace, dataset-specific
+  analysis here.
+- **Coding agents.** Students may use coding agents. Read [AGENTS.md](AGENTS.md)
+  first; it holds the reproducibility and provenance rules for everyone. Copy
+  `agents.local.example.md` to ignored `agents.local.md` for personal
+  preferences. An agent asks before changing code a student wrote.
+
+Before committing, run `make lint` (or `pre-commit install` once, so it runs on
+every commit) and `make test`.

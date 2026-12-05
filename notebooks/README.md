@@ -1,5 +1,8 @@
-### Notebook directory
+# Notebooks
 
-This should contain information about what is done in each notebook
+There are no notebooks yet. Analysis lives in each experiment's folder under
+[experiments/](../experiments/), as scripts that write tables into a results folder.
 
-* `Test.ipynb` : This is a test notebook to demonstrate how to use this repository.
+If you add a notebook, keep it short (fewer than 10 cells), start it with a
+Markdown cell giving its title, author, date and purpose, import helpers from
+`oncotrace_bench` instead of defining functions in it, and list it here.

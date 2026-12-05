@@ -93,3 +93,16 @@ The DSI cluster was down, so every run folder was made on CRI, under
 Students cannot read CRI. They will be copied to
 `/net/spaces/annawoodard/oncotrace/workspaces/annawoodard/runs/` when the
 cluster is back; `provenance.json` acknowledges this for each run.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `configs/wafer_us.yaml`, `configs/darkbloom_fp4.yaml`, `configs/open_inference_fp4.yaml`, `configs/morph_fp8.yaml` | One config per provider arm: `config/endometrial_openrouter.yaml` with that provider pinned and the 10-patient roster |
+| `configs/wafer_us_annotated66.yaml` | `wafer_us.yaml` on the 66 annotated patients, used by the concurrency probe |
+| `run_providers.sh` | Runs each provider arm several times, the arms side by side |
+| `concurrency_probe.sh` | Runs the 66 annotated patients at rising numbers of patients at a time, to find where OpenRouter starts refusing requests |
+| `compare_providers.py` | Builds the provider tables from the run folders |
+| `summarize_concurrency.py` | Builds the concurrency table |
+| `results/<date>_providers/`, `results/<date>_concurrency/` | Tables, `provenance.json`, and a README for each |
+

@@ -29,7 +29,7 @@ patients is not flattered.
 | `agreement_invasion.csv`, `agreement_depth.csv` | Agreement with the annotations: correct, wrong, over-committed, abstained, coverage, accuracy, and an exact McNemar p-value on the patients where the modes differ |
 | `disagreements.csv` | Patient IDs where one mode answered and the other did not, or the values differ (the list to open in TraceView) |
 | `report.md` | All of the above on one page |
-| `provenance.json` | What the result was made from: run folders, each run's own provenance (code commit, config hash, model, temperature), task hash, OncoTrace and clinic-repo commits |
+| `provenance.json` | What the result was made from, written by `oncotrace_bench.provenance.build()`: each run's own record (OncoTrace commit, contract digest, model, temperature), the task's SHA-256, the OncoTrace clone TraceView was imported from, and the clinic-repo commit. The `baseline` record predates this helper and has the older layout |
 
 No report text is written anywhere: only counts, patient IDs and reason codes.
 Accuracy charges an unanswered patient as wrong; `accuracy_if_answered` and `coverage`
@@ -52,17 +52,17 @@ roster (546 patients) in both arms.
 You need the clinic environment, an OncoTrace clone **that has `records.pair()`** in
 `viewer/records.py` (OncoTrace pull request #8; until it is merged, check out branch
 `yuxuang/paired-compare`), and two finished runs. Make the runs following
-[OncoTrace's running guide](https://github.com/uchicago-dsi/oncotrace/blob/main/docs/running.md),
+[OncoTrace's running guide](https://github.com/dsi-rse/oncotrace/blob/main/docs/running.md),
 one per config, each with its own output folder, then:
 
 ```bash
-python experiments/endometrial_agentic_vs_one_shot/run_comparison.py \
+PYTHONPATH=src python experiments/endometrial_agentic_vs_one_shot/run_comparison.py \
   --agentic /path/to/agentic_run --one-shot /path/to/one_shot_run \
   --label baseline
 ```
 
 Results go to `results/<label>/`. A label that already exists is refused, so earlier
-results are never overwritten. Options: `--oncotrace` (default `~/oncotrace`),
+results are never overwritten. Options: `--oncotrace` (default `ONCOTRACE_REPO` from `.env`, else `~/oncotrace`),
 `--task`, `--annotations` (default `annotations/`), `--project`. It needs the
 OncoTrace client environment (PyYAML and the packages TraceView imports).
 
