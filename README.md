@@ -64,10 +64,11 @@ Some steps need access that a fresh clone does not give you. Ask the mentor for 
 | [annotations/endo_myometrial_invasion/](annotations/endo_myometrial_invasion/) | One JSON file per patient (66): the human answer for invasion and depth, with quoted evidence from the report | Saved from TraceView, OncoTrace's review tool. 50 by Mariam Hassan (a medical student), 16 by Helena Wu | The reference that runs are compared against |
 | [config/endometrial.yaml](config/endometrial.yaml) | Run config for the cluster: data paths, model, task | Team | `python -m oncotrace.runner extract --config ...` |
 | [config/endometrial_openrouter.yaml](config/endometrial_openrouter.yaml) | The same config for OpenRouter, with the changes marked `CHANGED` | Team | See "Running on OpenRouter" |
+| [config/endometrial_openrouter_invasion_full.yaml](config/endometrial_openrouter_invasion_full.yaml), [config/endometrial_openrouter_invasion_oneshot.yaml](config/endometrial_openrouter_invasion_oneshot.yaml) | OpenRouter configs for the full-cohort agentic and one_shot runs that `span_and_confidence` scores | Team | The launch scripts in `experiments/span_and_confidence/launch/` |
 | `experiments/*/` configs, rosters, inputs | Each experiment's own configs (`*.yaml`), patient lists (`roster*.csv`), and edited-report specs | Team | Listed and explained in each experiment's README |
 | `experiments/*/results/` | Result tables (CSV), a summary or report, and `provenance.json` saying what made them | Written by that experiment's scripts | Cited by the experiment's README and PR |
 | [.env.example](.env.example) | Template for your ignored `.env`: `DATA_DIR` and your OpenRouter key | Team | Copy to `.env` |
-| [docs/](docs/) | [student-setup.md](docs/student-setup.md) (cluster setup), [endometrial-data.md](docs/endometrial-data.md) and [local-data.md](docs/local-data.md) (data), [cap-mapping.md](docs/cap-mapping.md) (CAP protocol to task contract), [task-contract-guidelines.md](docs/task-contract-guidelines.md) (how to write a task contract), [PYTHON_DEVELOPMENT_GUIDELINES.md](docs/PYTHON_DEVELOPMENT_GUIDELINES.md) (clinic Python rules) | Team and clinic template | Reference |
+| [docs/](docs/) | [student-setup.md](docs/student-setup.md) (cluster setup), [endometrial-data.md](docs/endometrial-data.md) and [local-data.md](docs/local-data.md) (data), [cap-mapping.md](docs/cap-mapping.md) (CAP protocol to task contract), [task-contract-guidelines.md](docs/task-contract-guidelines.md) (how to write a task contract), [metrics.md](docs/metrics.md) (how the span and confidence scores work), [PYTHON_DEVELOPMENT_GUIDELINES.md](docs/PYTHON_DEVELOPMENT_GUIDELINES.md) (clinic Python rules) | Team and clinic template | Reference |
 | [Dockerfile](Dockerfile), [.dockerignore](.dockerignore) | The Docker image, and what stays out of it (`.env`, data, runs) | Team | See "Running in Docker" |
 | [environment.yml](environment.yml) | The same environment for micromamba on the cluster | Team | See "Environment" |
 | [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) | VS Code dev container built from the Dockerfile | Clinic template, updated | "Reopen in Container" in VS Code |
@@ -411,6 +412,7 @@ with [endometrial_failure_modes](experiments/endometrial_failure_modes/README.md
 | [issue42_depth_rules](experiments/issue42_depth_rules/README.md) | Do two new depth rules in the task contract fix the disagreements traced to it? | see its README |
 | [contract_guidelines](experiments/contract_guidelines/README.md) | Do written guidelines help a coding agent revise a task contract well? | see its README |
 | [evidence_buckets](experiments/evidence_buckets/README.md) | Can each answer say how well the report supports it, so only shaky answers go to a person? | `make evidence-buckets ARGS=...` |
+| [span_and_confidence](experiments/span_and_confidence/README.md) | On two full-cohort runs, how do the span and confidence scores in `metrics.py` behave? | see its README |
 
 Shell scripts that serve the model or loop over arms (`run_*.sh`, `*.sbatch`)
 use `set -euo pipefail`. Where one failed arm or patient should not stop the
