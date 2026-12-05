@@ -1,28 +1,21 @@
+# Common commands for oncotrace-bench. Run `make <target>` from the repo root.
 
-# general
-mkfile_path := $(abspath $(firstword $(MAKEFILE_LIST)))
-current_dir := $(notdir $(patsubst %/,%,$(dir $(mkfile_path))))
-current_abs_path := $(subst Makefile,,$(mkfile_path))
+# Environment variables from the ignored .env file, if there is one.
+# DATA_DIR defaults to ./data/, the same default as .env.example.
+-include .env
+DATA_DIR ?= ./data/
 
-# pipeline constants
-# PROJECT_NAME
-project_name := "oncotrace-bench"
-project_dir := "$(current_abs_path)"
+.PHONY: lint test endometrial-failure-modes evidence-following temperature \
+	evidence-buckets unresolved-conflicts issue13-contracts check-provenance \
+	definite-disagreements
 
-# environment variables
-include .env
+# Run ruff and the other pre-commit hooks on every file (the TA's lint check).
+lint:
+	pre-commit run --all-files
 
-# Check required environment variables
-ifeq ($(DATA_DIR),)
-	$(error DATA_DIR must be set in .env file)
-endif
-
-
-
-
-
-open-ssh-login-node:
-	code --remote ssh-remote+fe.ds ~/oncotrace-bench
+# Run the unit tests in tests/.
+test:
+	pytest
 
 
 # Run the endometrial failure-modes experiment on one OncoTrace run.
@@ -57,9 +50,10 @@ evidence-buckets:
 	PYTHONPATH=src python experiments/evidence_buckets/compare_arms.py $(if $(LABEL),--label $(LABEL)) $(ARGS)
 
 # Build the annotation-only tables for the unresolved_conflicts investigation (issue 15).
-# Usage: make unresolved-conflicts
+# Usage: make unresolved-conflicts [ARGS="--label name"]
+# Each run gets a timestamped folder under experiments/unresolved_conflicts/results/.
 unresolved-conflicts:
-	PYTHONPATH=src python experiments/unresolved_conflicts/annotation_tables.py
+	PYTHONPATH=src python experiments/unresolved_conflicts/annotation_tables.py $(ARGS)
 
 # Compare the two issue 13 task contracts (B and C) on the original and edited reports.
 # Usage: make issue13-contracts [LABEL=name] [ARGS="--runs-dir <folder> --date <YYYY-MM-DD>"]

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Serve the model once, then run the same extraction N times against that server.
 #
 # Each repeat writes to its own folder, <OUTPUT>/rep1 ... repN, so no repeat can
@@ -8,7 +8,7 @@
 # Required environment (set by run_repeats.sbatch): ONCOTRACE_REPO,
 # ONCOTRACE_CONFIG (relative to the repo), ONCOTRACE_OUTPUT, ONCOTRACE_PYTHON.
 # Optional: REPEATS (default 5), ONCOTRACE_WORKERS (default 3).
-set -uo pipefail
+set -euo pipefail
 umask 077
 
 REPO=${ONCOTRACE_REPO:?}
@@ -30,7 +30,8 @@ say "code: oncotrace $(git -C "$REPO" rev-parse HEAD) (uncommitted changes: $(gi
 say "serving on $(hostname)"
 "$PY" -m oncotrace.runner serve --config "$CONFIG" --output "$OUTPUT" &
 SERVER=$!
-trap 'kill -TERM "$SERVER" 2>/dev/null' EXIT
+# kill fails if the server already exited; that must not change the exit status.
+trap 'kill -TERM "$SERVER" 2>/dev/null || true' EXIT
 
 DEADLINE=$(( SECONDS + 7200 ))
 while [[ ! -s "$OUTPUT/endpoint.json" ]]; do
@@ -44,9 +45,9 @@ say "endpoint ready at $BASE after ${SECONDS}s"
 status=0
 for i in $(seq 1 "$REPEATS"); do
   say "repeat $i of $REPEATS"
+  rc=0
   "$PY" -m oncotrace.runner extract \
-    --config "$CONFIG" --output "$OUTPUT/rep$i" --base-url "$BASE" --workers "$WORKERS"
-  rc=$?
+    --config "$CONFIG" --output "$OUTPUT/rep$i" --base-url "$BASE" --workers "$WORKERS" || rc=$?
   say "repeat $i returned rc=$rc"
   (( rc == 0 )) || status=$rc
 done

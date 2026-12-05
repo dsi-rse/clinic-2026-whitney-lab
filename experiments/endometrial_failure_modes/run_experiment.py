@@ -14,6 +14,7 @@ Example:
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -22,8 +23,9 @@ from failure_tables import (
     outcome_tables,
     refusal_summary,
 )
-from provenance import build
 
+from oncotrace_bench import settings
+from oncotrace_bench.provenance import build
 from oncotrace_bench.traceview_summary import (
     add_traceview_to_path,
     load_views,
@@ -34,9 +36,6 @@ from oncotrace_bench.traceview_summary import (
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
 DEFAULT_TASK = REPO_ROOT / "tasks" / "endo_myometrial_invasion.yaml"
-DEFAULT_ROSTER = Path(
-    "/net/spaces/annawoodard/oncotrace/data/endometrial/roster_ucec.csv"
-)
 DEFAULT_PROJECT = "endo_myometrial_invasion"
 # Patients inspected in the baseline: two budget-exhausted, one truncated, and two
 # answered (one recovered from refusals, one clean). Pass --units to inspect others.
@@ -87,7 +86,8 @@ def report_markdown(label: str, tables: dict[str, pd.DataFrame], prov: dict) -> 
         f"Made {prov['created_utc']} from {counts['run_records']} of "
         f"{counts['roster']} roster patients; {counts['annotations_matched']} of "
         f"{counts['annotations_total']} annotations matched a record. "
-        f"OncoTrace commit `{prov['oncotrace']['commit'][:10]}`; see `provenance.json`.",
+        f"OncoTrace commit `{', '.join(prov['runs']['run']['oncotrace_commits'])}`; "
+        "see `provenance.json`.",
         "",
     ]
     for name, table in tables.items():
@@ -106,7 +106,10 @@ def main() -> None:
         "--task", type=Path, default=DEFAULT_TASK, help="task contract YAML"
     )
     parser.add_argument(
-        "--roster", type=Path, default=DEFAULT_ROSTER, help="roster CSV"
+        "--roster",
+        type=Path,
+        default=settings.roster_path(),
+        help="roster CSV (default: the endometrial roster under DATA_DIR)",
     )
     parser.add_argument(
         "--annotations",
@@ -123,8 +126,8 @@ def main() -> None:
     parser.add_argument(
         "--oncotrace",
         type=Path,
-        default=Path.home() / "oncotrace",
-        help="OncoTrace clone that holds viewer/ (TraceView)",
+        default=settings.oncotrace_repo(),
+        help="OncoTrace clone that holds viewer/ (TraceView); default ONCOTRACE_REPO",
     )
     parser.add_argument(
         "--results-dir",
@@ -153,14 +156,17 @@ def main() -> None:
         "confidence": confidence_table(views, task, reference),
         "refusals": refusal_summary(views),
     }
+    # The OncoTrace clone is only where TraceView's code was imported from; the
+    # run's own commit is read from the run folder.
     prov = build(
-        inputs={
-            "run": args.run.expanduser(),
-            "task": args.task,
-            "roster": args.roster,
-            "annotations": args.annotations,
-            "project": args.project,
-        },
+        inputs={"roster": args.roster},
+        runs={"run": args.run.expanduser()},
+        repo_root=REPO_ROOT,
+        task=args.task,
+        analysis_repos={"oncotrace": oncotrace},
+        command=" ".join(sys.argv),
+        annotations=str(args.annotations),
+        project=args.project,
         counts={
             "run_records": len(views),
             "roster": len(roster),
@@ -169,8 +175,6 @@ def main() -> None:
                 {view.unit for view in views} & set(reference[0])
             ),
         },
-        repo_root=REPO_ROOT,
-        oncotrace=oncotrace,
     )
 
     out.mkdir(parents=True)

@@ -36,6 +36,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from oncotrace_bench import settings
 from oncotrace_bench.provenance import build, not_shared_tag
 from oncotrace_bench.records import ANNOTATIONS_DIR, load_annotations, load_run
 
@@ -340,7 +341,11 @@ def answer_changes(table: pd.DataFrame) -> pd.DataFrame:
     """
     answered = table[table["status"] == "answered"].set_index(["run", "unit"])
 
-    def key(frame: pd.DataFrame, merge: bool) -> pd.Series:
+    def answer_key(frame: pd.DataFrame, merge: bool) -> pd.Series:
+        """Join each row's invasion and depth answers as "invasion|depth".
+
+        With `merge`, "uncertain" counts as "cannot_be_determined".
+        """
         invasion = frame["invasion_model"]
         depth = frame["depth_model"]
         if merge:
@@ -354,8 +359,8 @@ def answer_changes(table: pd.DataFrame) -> pd.DataFrame:
         b = answered.loc[right]
         both = a.index.intersection(b.index)
         a, b = a.loc[both], b.loc[both]
-        changed = both[key(a, False) != key(b, False)]
-        beyond = both[key(a, True) != key(b, True)]
+        changed = both[answer_key(a, False) != answer_key(b, False)]
+        beyond = both[answer_key(a, True) != answer_key(b, True)]
         lines.append(
             {
                 "left": left,
@@ -471,12 +476,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--annotations", type=Path, default=ANNOTATIONS_DIR)
     parser.add_argument(
         "--shared-path",
-        default="/net/spaces/annawoodard/oncotrace/workspaces/khyatt/runs",
-        help="where the laptop run folders will be copied once the cluster is back",
+        default=None,
+        help="where the laptop run folders will be copied once the cluster is back "
+        "(default: <WORKSPACE_DIR>/runs; the first results used "
+        "/net/spaces/annawoodard/oncotrace/workspaces/khyatt/runs)",
     )
     parser.add_argument("--label", default="", help="suffix for the results folder")
     parser.add_argument("--results-dir", type=Path, default=EXPERIMENT_DIR / "results")
     args = parser.parse_args()
+    if args.shared_path is None:
+        args.shared_path = str(settings.runs_dir())
     args.runs = {
         name: Path(folder) for name, folder in (item.split("=", 1) for item in args.run)
     }

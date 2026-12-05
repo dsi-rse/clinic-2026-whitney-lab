@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Run each provider arm REPEATS times on OpenRouter, the three arms side by side.
 #
 # Each repeat writes to its own folder, <RUNS>/<DATE>_<NAME>_<arm>/rep1
@@ -11,7 +11,7 @@
 #     bash experiments/openrouter_providers/run_providers.sh
 # Optional: REPEATS (default 3), WORKERS (patients at once per arm, default 5),
 # DATE (default today), NAME (default openrouter_providers), ARMS (config names, default: wafer_us darkbloom_fp4 morph_fp8).
-set -uo pipefail
+set -euo pipefail
 umask 027
 
 RUNS=${RUNS:?set RUNS to the folder that will hold the run folders}

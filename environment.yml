@@ -1,0 +1,18 @@
+# Cluster environment: clinic analysis plus the OncoTrace client, Python 3.12.
+# Create it from the repo root (see docs/student-setup.md#project-environments):
+#
+#   micromamba create -y -p "$CLIENT" -f environment.yml
+#
+# httpx, pydantic and pyyaml are what the OncoTrace client needs; the clinic
+# package and its pinned dependencies come from pyproject.toml through pip.
+name: clinic-client
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - httpx>=0.28,<0.29
+  - pydantic>=2,<3
+  - pyyaml>=6,<7
+  - pip:
+      - -e .

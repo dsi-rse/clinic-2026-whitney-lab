@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Keep exactly one protected-QOS job (2 h) in the queue until every patient has a record.
 #
 # `protected` allows one job at a time, so a chain cannot be queued ahead. This loop
@@ -11,7 +11,7 @@
 # JOB_NAME, EXCLUDE (comma-separated nodes to avoid), ONCOTRACE_SERVING_IMAGE.
 #
 # Usage: keep_one_protected_job.sh OUTPUT_FOLDER [TOTAL_RECORDS] [MAX_SUBMISSIONS]
-set -uo pipefail
+set -euo pipefail
 
 OUT=${1:?output folder}
 TOTAL=${2:-546}

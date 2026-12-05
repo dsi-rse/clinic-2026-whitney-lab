@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Build the endometrial report store on your own machine from public data, then
 # check it is identical to the shared copy. See docs/local-data.md.
 #

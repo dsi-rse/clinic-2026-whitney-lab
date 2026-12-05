@@ -120,6 +120,8 @@ You need to be in the `__oncotrace` group (`id -nG` lists it) and have the
 clinic environment from [`docs/student-setup.md`](../../docs/student-setup.md).
 Run from the repo root; it takes seconds and uses no GPU.
 
+The scripts find the runs through `WORKSPACE_DIR` in your `.env` (see `.env.example`). Set it to the workspace that holds them: `WORKSPACE_DIR=/net/spaces/annawoodard/oncotrace/workspaces/khyatt`.
+
 ```bash
 make definite-disagreements
 ```

@@ -1,0 +1,16 @@
+# Keep secrets, data, run outputs, local environments and personal folders out
+# of the image. .git stays in: `make lint` and the provenance helper read it.
+.env
+.venv/
+data/
+runs/
+.claude/worktrees/
+reports/
+research_notes/
+presentation/
+agents.local.md
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.ipynb_checkpoints/

@@ -160,8 +160,12 @@ SUMMARY_HEADER = [
 ]  # fmt: skip
 
 
-def main() -> None:
-    """Read both runs, write the tables."""
+def main(argv: list[str] | None = None) -> None:
+    """Read both runs, write the tables.
+
+    Args:
+        argv: Command-line arguments; None reads them from the command line.
+    """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--agentic", type=Path, required=True)
     parser.add_argument("--one-shot", type=Path, required=True)
@@ -173,7 +177,7 @@ def main() -> None:
         help="CSV (column unit) of the patients to score; the single-annotator 50",
     )
     parser.add_argument("--out", type=Path, required=True)
-    arguments = parser.parse_args()
+    arguments = parser.parse_args(argv)
 
     runs = {
         "agentic": load_run(arguments.agentic),

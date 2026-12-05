@@ -217,6 +217,7 @@ def mean_span_scores(results: list[dict]) -> dict | None:
         return None
 
     def average(key: str, rows: list[dict]) -> float | None:
+        """Return the mean of `key` over `rows`, or None if there are no rows."""
         return sum(row[key] for row in rows) / len(rows) if rows else None
 
     quoted = [row for row in results if row["precision"] is not None]

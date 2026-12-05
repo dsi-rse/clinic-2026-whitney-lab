@@ -36,14 +36,13 @@ from pathlib import Path
 
 import pandas as pd
 
+from oncotrace_bench import settings
 from oncotrace_bench.provenance import build
 from oncotrace_bench.records import load_run
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
 
-# Where the runs live. Group-readable by __oncotrace, outside Git.
-RUNS = Path("/net/spaces/annawoodard/oncotrace/workspaces/khyatt/runs")
 DEFAULT_DATE = "2026-10-23"
 
 # The GLM-5.3-Flash runs on real reports made before issue 13, for the
@@ -228,7 +227,18 @@ def parse_args() -> argparse.Namespace:
     """Read the command line; default to the runs behind the first results."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--runs-dir", type=Path, default=RUNS, help="folder holding the run folders"
+        "--runs-dir",
+        type=Path,
+        default=None,
+        help="folder holding the run folders (default: <WORKSPACE_DIR>/runs; the "
+        "first results used /net/spaces/annawoodard/oncotrace/workspaces/khyatt)",
+    )
+    parser.add_argument(
+        "--shared-inputs",
+        type=Path,
+        default=None,
+        help="folder with the text-bearing edit specs and edited stores, outside "
+        "Git (default: analysis/issue13/inputs next to the runs folder)",
     )
     parser.add_argument(
         "--date", default=DEFAULT_DATE, help="run folder date prefix (YYYY-MM-DD)"
@@ -245,6 +255,10 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--results-dir", type=Path, default=EXPERIMENT_DIR / "results")
     args = parser.parse_args()
+    if args.runs_dir is None:
+        args.runs_dir = settings.runs_dir()
+    if args.shared_inputs is None:
+        args.shared_inputs = args.runs_dir.parent / "analysis" / "issue13" / "inputs"
     args.runs = {
         (arm, c): args.runs_dir / f"{args.date}_issue13_{arm}_{c}"
         for arm in REPORT_SETS
@@ -279,16 +293,19 @@ def write_readme(out: Path, prov: dict) -> None:
     (out / "README.md").write_text(text, encoding="utf-8")
 
 
-def shared_inputs() -> dict[str, Path]:
+def shared_inputs(shared: Path) -> dict[str, Path]:
     """The edited reports and their specs, which hold text and stay out of Git.
 
     Only their paths and SHA-256 go in the provenance record, so the three
     edited arms can be checked against the files they were built from. See the
     experiment README for who can read them.
+
+    Args:
+        shared: The folder holding the specs and edited stores.
+
+    Returns:
+        {name: path} for each of those files that exists.
     """
-    shared = Path(
-        "/net/spaces/annawoodard/oncotrace/workspaces/khyatt/analysis/issue13/inputs"
-    )
     files = {}
     for arm in ("remove", "remove_control", "hedge"):
         files[f"spec_{arm}"] = shared / f"edit_spec_{arm}.json"
@@ -310,7 +327,7 @@ def main() -> None:
     for arm in ("remove", "remove_control", "hedge"):
         inputs[f"roster_{arm}"] = EXPERIMENT_DIR / f"inputs/{arm}/roster.csv"
         inputs[f"edits_{arm}"] = EXPERIMENT_DIR / f"inputs/{arm}/edits.json"
-    inputs.update(shared_inputs())
+    inputs.update(shared_inputs(args.shared_inputs))
 
     # Record provenance before writing anything, so the new folder itself is
     # not listed as an uncommitted file.

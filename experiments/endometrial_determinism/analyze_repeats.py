@@ -28,13 +28,13 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
+from oncotrace_bench import settings
 from oncotrace_bench.provenance import build
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
 DEFAULT_ANNOTATIONS = REPO_ROOT / "annotations"
 DEFAULT_PROJECT = "endo_myometrial_invasion"
-DEFAULT_ONCOTRACE = Path("~/oncotrace").expanduser()
 
 # The two answers the task contract asks for.
 LABEL_KEY = "myometrial_invasion"
@@ -399,7 +399,7 @@ def main() -> None:
     )
     parser.add_argument("--annotations", type=Path, default=DEFAULT_ANNOTATIONS)
     parser.add_argument("--project", default=DEFAULT_PROJECT)
-    parser.add_argument("--oncotrace", type=Path, default=DEFAULT_ONCOTRACE)
+    parser.add_argument("--oncotrace", type=Path, default=settings.oncotrace_repo())
     parser.add_argument(
         "--no-annotations", action="store_true", help="skip the annotation table"
     )

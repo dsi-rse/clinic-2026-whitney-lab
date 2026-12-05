@@ -75,10 +75,10 @@ Follow the [clinic Python guidelines](PYTHON_DEVELOPMENT_GUIDELINES.md) for
 development tools and set `DATA_DIR` in ignored `.env`. Use the same interpreter
 for analysis scripts or register it as your notebook kernel.
 
-Follow [OncoTrace's getting-started recipe](https://github.com/uchicago-dsi/oncotrace#getting-started)
+Follow [OncoTrace's getting-started recipe](https://github.com/dsi-rse/oncotrace#getting-started)
 for your synthetic extraction, keeping `CLIENT` set to this environment and
 skipping its environment-creation step. Set `PYTHONPATH` to the OncoTrace clone
-as directed there. See [OncoTrace's environment guidance](https://github.com/uchicago-dsi/oncotrace/blob/main/docs/first-run.md#client-and-serving-environments)
+as directed there. See [OncoTrace's environment guidance](https://github.com/dsi-rse/oncotrace/blob/main/docs/first-run.md#client-and-serving-environments)
 for reusing an analysis environment.
 
 The **GPU serving environment remains separate**; use the lab's established
@@ -118,7 +118,7 @@ project copies; use the project paths above in personal serving configs.
 When attaching to the lab's server, use its endpoint and served model name;
 the server owns the weights path. If you are starting an approved personal
 server, set `serving.model_root` to the appropriate shared path, following the
-[DSI serving instructions](https://github.com/uchicago-dsi/oncotrace/blob/main/docs/dsi-cluster.md#setting-up-as-a-new-student).
+[DSI serving instructions](https://github.com/dsi-rse/oncotrace/blob/main/docs/dsi-cluster.md#setting-up-as-a-new-student).
 Keep your caches and sockets in your own account's paths. The clinic endometrial
 config attaches to GLM; changing models requires a matched personal config.
 
@@ -150,7 +150,7 @@ source and copy verification.
 ## Run TraceView
 
 Every student starts TraceView and opens their own synthetic smoke run.
-Follow [TraceView's read-only launch recipe](https://github.com/uchicago-dsi/oncotrace/blob/main/viewer/README.md#read-only-review-on-a-cluster)
+Follow [TraceView's read-only launch recipe](https://github.com/dsi-rse/oncotrace/blob/main/viewer/README.md#read-only-review-on-a-cluster)
 using the student/client interpreter. Forward the port in your own VS Code
 session and inspect the three patients' labels, source passages, and tool traces.
 Then open your endometrial run with the clinic's

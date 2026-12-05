@@ -24,13 +24,17 @@ HEADER = [
 ]  # fmt: skip
 
 
-def main() -> None:
-    """Read the runs and write the table."""
+def main(argv: list[str] | None = None) -> None:
+    """Read the runs and write the table.
+
+    Args:
+        argv: Command-line arguments; None reads them from the command line.
+    """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--run", action="append", required=True, metavar="NAME=FOLDER")
     parser.add_argument("--patients", nargs="+", required=True)
     parser.add_argument("--out", type=Path, required=True)
-    arguments = parser.parse_args()
+    arguments = parser.parse_args(argv)
 
     runs = {}
     for item in arguments.run:

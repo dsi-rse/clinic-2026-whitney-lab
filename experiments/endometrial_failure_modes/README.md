@@ -22,7 +22,7 @@ Reads one OncoTrace run through TraceView and writes a folder of tables:
 | `refusals.csv` | What the model was refused on, how many patients, and how many still answered |
 | `patients.md` | A text-free trajectory (steps, read ranges, refusals, truncation) for chosen patients |
 | `report.md` | All of the above on one page |
-| `provenance.json` | What it was made from: inputs, counts, OncoTrace and clinic-repo commits and uncommitted files |
+| `provenance.json` | What it was made from, written by `oncotrace_bench.provenance.build()`: inputs and task with their SHA-256, counts, the run's OncoTrace commit (read from the run folder), the OncoTrace clone TraceView was imported from, and the clinic-repo commit and uncommitted files. The `baseline` record predates this helper and has the older layout |
 
 No report text is written anywhere; only counts, IDs and character offsets.
 
@@ -40,7 +40,7 @@ PYTHONPATH=src python experiments/endometrial_failure_modes/run_experiment.py \
 
 Results go to `results/<LABEL>/`. A label that already exists is refused, so earlier
 results are never overwritten. Useful options: `--oncotrace` (the OncoTrace clone,
-default `~/oncotrace`), `--units` (patients for `patients.md`), `--task`, `--roster`,
+default `ONCOTRACE_REPO` from `.env`, else `~/oncotrace`), `--units` (patients for `patients.md`), `--task`, `--roster` (default: the roster under `DATA_DIR`),
 `--annotations`, `--project`.
 
 ## Re-run it later
@@ -67,7 +67,6 @@ label and read `run_records` in `provenance.json`.
 ```text
 run_experiment.py   the one entry point
 failure_tables.py   the tables this experiment reports
-provenance.py       what each result folder was made from
 findings/           what the first run showed, and what to test next
 results/<label>/    one folder per run of the experiment
 ```
@@ -99,4 +98,4 @@ and cut-off replies).
   annotation project declares no development units.
 - The run was in progress when the baseline was made.
 - The experiment reads the OncoTrace clone's TraceView code. Check
-  `provenance.json` for uncommitted files in that clone before comparing results.
+  `provenance.json` (`analysis_repos`) for uncommitted files in that clone before comparing results.

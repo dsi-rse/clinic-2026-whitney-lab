@@ -1,5 +1,6 @@
-#!/usr/bin/env bash
-# Full-cohort myometrial invasion and depth on OpenRouter, from a laptop. Committed as it was used, except the `cd` and `PYTHONPATH` lines and the comment about how to run it: they named the author's own directories.
+#!/bin/bash
+# Full-cohort myometrial invasion and depth on OpenRouter, from a laptop. Committed as it was used, except the `cd` and `PYTHONPATH` lines and the comment about how to run it: they named the author's own directories. `set -euo pipefail` and the two
+# `|| true` (an empty run folder, no runner left to stop) were added later.
 #
 # Starts the run, checks progress every minute, and if no new patient has
 # finished for STALL_SECONDS it stops the run and starts it again. The same
@@ -9,7 +10,9 @@
 # Run from anywhere:   ONCOTRACE_DIR=<oncotrace clone> bash <this script>
 # Stop it with Ctrl-C. To resume later, run the same command again.
 
-cd "$(dirname "$0")/../../.." || exit 1   # the repo root
+set -euo pipefail
+
+cd "$(dirname "$0")/../../.."   # the repo root
 set -a; source .env; set +a
 
 OUT=runs/2026-11-19_invasion_full_oneshot
@@ -23,7 +26,7 @@ LOG="$OUT.watchdog.log"
 export PYTHONPATH="${ONCOTRACE_DIR:?set ONCOTRACE_DIR to that clone}"
 
 mkdir -p "$OUT"
-count() { ls "$OUT/units" 2>/dev/null | wc -l | tr -d ' '; }
+count() { { ls "$OUT/units" 2>/dev/null || true; } | wc -l | tr -d ' '; }
 say() { echo "$(date '+%m-%d %H:%M:%S')  $*" | tee -a "$LOG"; }
 
 start_runner() {
@@ -33,7 +36,7 @@ start_runner() {
 }
 
 stop_runner() {
-  pkill -f "oncotrace.runner extract --config $CFG" 2>/dev/null
+  pkill -f "oncotrace.runner extract --config $CFG" 2>/dev/null || true   # none left is fine
   sleep 3
 }
 

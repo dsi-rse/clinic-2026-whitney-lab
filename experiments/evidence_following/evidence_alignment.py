@@ -299,7 +299,7 @@ def span_rows(unit: str, record: dict, annotation: dict) -> list[dict]:
 FULL_READ = 0.99
 
 
-def ids(table: pd.DataFrame) -> str:
+def unit_ids(table: pd.DataFrame) -> str:
     """Return the unit IDs of a table as one comma-separated string."""
     return ", ".join(table["unit"]) if len(table) else "(none)"
 
@@ -337,7 +337,7 @@ def print_agreement(annotated: pd.DataFrame) -> None:
         ).to_string()
     )
     wrong = answered[~answered["agree_myometrial_invasion_percent"].astype(bool)]
-    print(f"Percent disagreements: {ids(wrong)}")
+    print(f"Percent disagreements: {unit_ids(wrong)}")
 
 
 def print_citations(annotated: pd.DataFrame) -> None:
@@ -352,14 +352,14 @@ def print_citations(annotated: pd.DataFrame) -> None:
     print("\n## Citation alignment (run depth_evidence/quantified_depth)")
     print(f"Cites every annotated decisive span: {len(cites_all)}/{n}")
     print(f"Cites at least one annotated decisive span: {len(cites_some)}/{n}")
-    print(f"Cites none of them (entirely different passages): {ids(disjoint)}")
+    print(f"Cites none of them (entirely different passages): {unit_ids(disjoint)}")
     print(
         f"Has depth_evidence touching no annotated span of any field: "
         f"{len(elsewhere)}/{n} patients, "
         f"{int(answered['n_run_depth_elsewhere'].sum())} of "
         f"{int(answered['n_run_depth_evidence'].sum())} spans"
     )
-    print(f"Annotated decisive span cited as counterevidence: {ids(in_counter)}")
+    print(f"Annotated decisive span cited as counterevidence: {unit_ids(in_counter)}")
     print(
         f"Distinct depth_evidence spans per patient: median "
         f"{answered['n_run_depth_evidence'].median():.0f}, "
@@ -377,8 +377,8 @@ def print_reading(annotated: pd.DataFrame, coverage: pd.DataFrame) -> None:
     partly = answered[answered["min_frac_decisive_read"] < 1.0]
     never = answered[answered["n_decisive_unread"] > 0]
     print("\n## Read before answering (annotated patients)")
-    print(f"Answered without fully reading every decisive span: {ids(partly)}")
-    print(f"Answered with some decisive span entirely unread: {ids(never)}")
+    print(f"Answered without fully reading every decisive span: {unit_ids(partly)}")
+    print(f"Answered with some decisive span entirely unread: {unit_ids(never)}")
 
     print("\n## Whole-document reading (all run records)")
     for column in ["frac_read_before_first_submit", "frac_read_total"]:
@@ -393,7 +393,7 @@ def print_reading(annotated: pd.DataFrame, coverage: pd.DataFrame) -> None:
     print(f"Records using search: {int((coverage['n_searches'] > 0).sum())}")
     print(f"Status: {coverage['status'].value_counts().to_dict()}")
     print(
-        f"No-answer annotated patients: {ids(annotated[annotated['run_status'] != 'answered'])}"
+        f"No-answer annotated patients: {unit_ids(annotated[annotated['run_status'] != 'answered'])}"
     )
 
 

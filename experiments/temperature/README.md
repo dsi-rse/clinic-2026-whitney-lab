@@ -58,6 +58,8 @@ All four are readable by the `__oncotrace` group.
 
 You need to be in the `__oncotrace` group (`id -nG` lists it) and have the clinic environment from [`docs/student-setup.md`](../../docs/student-setup.md). Run every command from the repo root.
 
+The scripts find the runs through `WORKSPACE_DIR` in your `.env` (see `.env.example`). Set it to the workspace that holds them: `WORKSPACE_DIR=/net/spaces/annawoodard/oncotrace/workspaces/khyatt`.
+
 ### 1. Re-run the analysis on the existing runs (seconds, CPU)
 
 ```bash

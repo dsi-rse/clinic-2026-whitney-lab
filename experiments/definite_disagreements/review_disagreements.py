@@ -42,6 +42,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from oncotrace_bench import settings
 from oncotrace_bench.provenance import build
 from oncotrace_bench.records import (
     ANNOTATIONS_DIR,
@@ -57,15 +58,6 @@ REPO_ROOT = EXPERIMENT_DIR.parent.parent
 INPUTS_DIR = EXPERIMENT_DIR / "inputs"
 DEFAULT_OUT = EXPERIMENT_DIR / "results"
 
-# The four PR 21 runs: oncotrace fc3dadc, contract ba27b6ce, GLM-5.3-Flash.
-# Group-readable by __oncotrace.
-RUNS = Path("/net/spaces/annawoodard/oncotrace/workspaces/khyatt/runs")
-DEFAULT_RUNS = {
-    "t0": RUNS / "2026-10-23_temperature_t0",
-    "t1_r1": RUNS / "2026-10-23_temperature_t1_r1",
-    "t1_r2": RUNS / "2026-10-23_temperature_t1_r2",
-    "t1_r3": RUNS / "2026-10-23_temperature_t1_r3",
-}
 
 # PR 21's per-patient table, the source of the four answers in issue 26's table.
 DEFAULT_PATIENTS_CSV = (
@@ -138,6 +130,22 @@ SHINGLE_WORDS = 7
 WORD = re.compile(r"[a-z0-9]+")
 
 
+def default_runs() -> dict[str, Path]:
+    """Return the four PR 21 runs: oncotrace fc3dadc, contract ba27b6ce, GLM-5.3-Flash.
+
+    They are in Kaden Hyatt's shared workspace, so set WORKSPACE_DIR to
+    /net/spaces/annawoodard/oncotrace/workspaces/khyatt (group-readable by
+    __oncotrace), or pass the runs with --run.
+    """
+    runs = settings.runs_dir()
+    return {
+        "t0": runs / "2026-10-23_temperature_t0",
+        "t1_r1": runs / "2026-10-23_temperature_t1_r1",
+        "t1_r2": runs / "2026-10-23_temperature_t1_r2",
+        "t1_r3": runs / "2026-10-23_temperature_t1_r3",
+    }
+
+
 def parse_args() -> argparse.Namespace:
     """Read the command line."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -167,7 +175,7 @@ def parse_args() -> argparse.Namespace:
         args.runs = dict(pair.split("=", 1) for pair in args.run)
         args.runs = {label: Path(path) for label, path in args.runs.items()}
     else:
-        args.runs = DEFAULT_RUNS
+        args.runs = default_runs()
     return args
 
 

@@ -7,25 +7,23 @@ with the human annotations. No report text is written, only counts, patient IDs
 and OncoTrace's own reason codes.
 
 Example:
-    python experiments/endometrial_agentic_vs_one_shot/run_comparison.py \
+    PYTHONPATH=src python experiments/endometrial_agentic_vs_one_shot/run_comparison.py \
         --agentic /path/to/agentic_run --one-shot /path/to/one_shot_run \
         --label baseline
 """
 
 import argparse
 import csv
-import hashlib
 import json
-import platform
-import shutil
-import subprocess
 import sys
 from collections import Counter
-from datetime import UTC, datetime
 from math import comb
 from pathlib import Path
 from types import ModuleType
 from typing import Any
+
+from oncotrace_bench import settings
+from oncotrace_bench.provenance import build
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
@@ -63,33 +61,6 @@ def markdown_table(header: list[str], rows: list[list[Any]]) -> str:
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     lines += ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows]
     return "\n".join(lines)
-
-
-def git_state(repo: Path) -> dict[str, Any]:
-    """The commit, branch and uncommitted files of a git checkout."""
-    git = shutil.which("git")
-
-    def run(*args: str) -> str:
-        if git is None or not repo.is_dir():
-            return ""
-        done = subprocess.run(  # noqa: S603 - fixed read-only git arguments
-            [git, "-C", str(repo), *args], capture_output=True, text=True, check=False
-        )
-        return done.stdout.rstrip() if done.returncode == 0 else ""
-
-    changed = run("status", "--porcelain").splitlines()
-    return {
-        "path": str(repo),
-        "commit": run("rev-parse", "HEAD"),
-        "branch": run("rev-parse", "--abbrev-ref", "HEAD"),
-        "uncommitted_files": [line[3:] for line in changed],
-    }
-
-
-def run_provenance(run_dir: Path) -> dict[str, Any]:
-    """OncoTrace's own provenance record for a run, or {} if it has none."""
-    path = run_dir / "provenance.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
 def outcome_tables(pair: TraceViewPair) -> tuple[list[list[Any]], list[list[Any]]]:
@@ -233,8 +204,9 @@ def main() -> None:
     parser.add_argument(
         "--oncotrace",
         type=Path,
-        default=Path.home() / "oncotrace",
-        help="OncoTrace clone that has TraceView's pair() in viewer/records.py",
+        default=settings.oncotrace_repo(),
+        help="OncoTrace clone that has TraceView's pair() in viewer/records.py "
+        "(default: ONCOTRACE_REPO, else ~/oncotrace)",
     )
     parser.add_argument("--task", type=Path, default=DEFAULT_TASK)
     parser.add_argument("--annotations", type=Path, default=DEFAULT_ANNOTATIONS)
@@ -264,6 +236,20 @@ def main() -> None:
     pair = records.pair(agentic, one_shot)
     held_out = annotate.development_units(args.annotations, args.project) or frozenset()
 
+    # Record provenance before writing anything, so the new folder itself is
+    # not listed as an uncommitted file. The OncoTrace clone is only where
+    # TraceView's code was imported from; each run's own commit is read from
+    # the run folder.
+    provenance = build(
+        inputs={},
+        runs={"agentic": args.agentic, "one_shot": args.one_shot},
+        repo_root=REPO_ROOT,
+        task=args.task,
+        analysis_repos={"oncotrace": args.oncotrace},
+        command=" ".join(sys.argv),
+        annotations=str(args.annotations),
+        project=args.project,
+    )
     out.mkdir(parents=True)
     outcome, reasons = outcome_tables(pair)
     write_csv(out / "outcome.csv", ["group", "patients"], outcome)
@@ -341,28 +327,12 @@ def main() -> None:
     )
     (out / "report.md").write_text(report + "\n", encoding="utf-8")
 
-    provenance = {
-        "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-        "python": platform.python_version(),
-        "inputs": {
-            "agentic": str(args.agentic),
-            "one_shot": str(args.one_shot),
-            "task": str(args.task),
-            "annotations": str(args.annotations),
-            "project": args.project,
-        },
-        "task_sha256": hashlib.sha256(args.task.read_bytes()).hexdigest(),
-        "counts": {
-            "agentic_records": len(agentic),
-            "one_shot_records": len(one_shot),
-            "matched_patients": len(pair.units),
-            "scored": scored,
-            "held_out_development_patients": len(held_out),
-        },
-        "agentic_run_provenance": run_provenance(args.agentic),
-        "one_shot_run_provenance": run_provenance(args.one_shot),
-        "oncotrace": git_state(args.oncotrace),
-        "clinic_repo": git_state(REPO_ROOT),
+    provenance["counts"] = {
+        "agentic_records": len(agentic),
+        "one_shot_records": len(one_shot),
+        "matched_patients": len(pair.units),
+        "scored": scored,
+        "held_out_development_patients": len(held_out),
     }
     (out / "provenance.json").write_text(
         json.dumps(provenance, indent=2) + "\n", encoding="utf-8"

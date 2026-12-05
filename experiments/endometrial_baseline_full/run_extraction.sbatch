@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Full-cohort extraction (clinic issue 35): one GLM server, REPEATS extractions.
 # Derived from run_repeats.sbatch of the determinism experiment (issue 17, PR 24),
 # which in turn comes from OncoTrace's endometrial_dsi.sbatch. Read the resource
@@ -63,7 +63,7 @@
 #
 # /local itself is world-writable and sticky, but it is on that same 98 GB root
 # volume, so it is not the right place for a JIT workspace either.
-set -uo pipefail
+set -euo pipefail
 umask 077
 
 # Required: no personal paths as defaults. Optional: ONCOTRACE_SERVING_IMAGE
@@ -184,8 +184,9 @@ PYEOF
 }
 
 echo "=== oncotrace endometrial: job ${SLURM_JOB_ID:-none} on $(hostname -s) at $(date -Is) ==="
-nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
-N=$(nvidia-smi -L | wc -l)
+# If nvidia-smi fails, N is 0 and the GPU check below stops the job.
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
+N=$(nvidia-smi -L | wc -l) || true
 echo "visible GPUs: $N"
 if [ "$N" -lt 4 ]; then
   echo "=== ABORT: got $N GPUs, tensor_parallel_size=4 needs 4 ==="
@@ -193,11 +194,11 @@ if [ "$N" -lt 4 ]; then
 fi
 
 echo "--- serve + attach one client in this allocation ---"
-run_extract
-rc=$?
+rc=0
+run_extract || rc=$?
 if [ $rc -ne 0 ]; then
   echo "=== serve+client FAILED rc=$rc; last lines of $OUTPUT/server.log ==="
-  tail -60 "$OUTPUT/server.log" 2>/dev/null
+  tail -60 "$OUTPUT/server.log" 2>/dev/null || true  # no server.log: still exit with $rc
   exit $rc
 fi
 

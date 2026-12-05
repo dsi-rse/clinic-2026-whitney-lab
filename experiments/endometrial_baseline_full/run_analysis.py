@@ -16,10 +16,15 @@ import argparse
 import csv
 import json
 import os
-import subprocess
-import sys
 from datetime import datetime
 from pathlib import Path
+
+# The four analysis scripts of this folder. Python finds them because it puts
+# this script's own folder on the path when the script is run.
+import case_across_runs
+import case_steps
+import compare_modes
+import summarize_runs
 
 from oncotrace_bench.provenance import build
 
@@ -37,13 +42,25 @@ COST_COLUMNS = [
 ]  # fmt: skip
 
 
-def run(script: str, *args: object) -> None:
-    """Run one analysis script of this folder; stop if it fails."""
-    command = [sys.executable, str(HERE / script), *map(str, args)]
-    subprocess.run(command, check=True)  # noqa: S603 - our own scripts, fixed arguments
+SCRIPTS = {
+    "case_across_runs.py": case_across_runs,
+    "case_steps.py": case_steps,
+    "compare_modes.py": compare_modes,
+    "summarize_runs.py": summarize_runs,
+}
 
 
-def table(path: Path, columns: list[str] | None = None) -> str:
+def run_script(script: str, *args: object) -> None:
+    """Run one analysis script of this folder with the given arguments.
+
+    Args:
+        script: The script's file name, e.g. "summarize_runs.py".
+        *args: Its command-line arguments; each is turned into a string.
+    """
+    SCRIPTS[script].main([str(arg) for arg in args])
+
+
+def csv_as_markdown(path: Path, columns: list[str] | None = None) -> str:
     """A CSV file as a markdown table (all columns, or the named ones)."""
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
@@ -138,8 +155,8 @@ def main() -> None:
     flags = [f"--run={name}={path}" for name, path in named.items()]
     new_old = [f for f in flags if "issue17" not in f]
 
-    run("summarize_runs.py", *new_old, "--out", out / "full_cohort")
-    run(
+    run_script("summarize_runs.py", *new_old, "--out", out / "full_cohort")
+    run_script(
         "summarize_runs.py",
         *flags,
         "--patients",
@@ -147,18 +164,18 @@ def main() -> None:
         "--out",
         out / "same_50_patients",
     )
-    run(
+    run_script(
         "compare_modes.py", "--agentic", arguments.agentic, "--one-shot", arguments.one_shot,
         "--annotations", arguments.annotations,
         "--annotated-roster", arguments.annotated_roster,
         "--out", out / "mode_comparison",
     )  # fmt: skip
-    run(  # the first 50 annotated patients alone, to compare with the earlier result
+    run_script(  # the first 50 annotated patients alone, to compare with the earlier result
         "compare_modes.py", "--agentic", arguments.agentic, "--one-shot", arguments.one_shot,
         "--annotations", arguments.annotations, "--annotated-roster", ROSTER_50,
         "--out", out / "mode_comparison_first_50",
     )  # fmt: skip
-    run(
+    run_script(
         "case_across_runs.py",
         *new_old,
         "--patients",
@@ -166,7 +183,7 @@ def main() -> None:
         "--out",
         out / "no_answer_cases",
     )
-    run(
+    run_script(
         "case_steps.py",
         *new_old,
         "--patients",
@@ -208,15 +225,15 @@ call limit. A cut-off reply is one stopped by the 8,192-token limit. A rejected
 submission is one OncoTrace refused with a reason code. Compare `no_answer`
 (smaller is better) and `calls_mean`, `tokens_median` and `prompt_tokens_median` (smaller is cheaper).
 
-{table(full / "completion_and_cost.csv", COST_COLUMNS)}
+{csv_as_markdown(full / "completion_and_cost.csv", COST_COLUMNS)}
 Most common rejection codes:
 
-{table(full / "completion_and_cost.csv", ["mode", "top_rejection_codes"])}
+{csv_as_markdown(full / "completion_and_cost.csv", ["mode", "top_rejection_codes"])}
 ## 2. The same 50 annotated patients ({same.name}/completion_and_cost.csv)
 Same columns as table 1, but every run is cut down to the 50 patients that have
 manual annotations, so runs made on different cohorts can be compared.
 
-{table(same / "completion_and_cost.csv", COST_COLUMNS)}
+{csv_as_markdown(same / "completion_and_cost.csv", COST_COLUMNS)}
 ## 3. Agentic against one_shot, new version ({mode.name}/)
 Outcome is `invasion/depth` or NO_ANSWER. `outcome_crosstab.csv` has one row per
 pair of outcomes and counts patients. The first table below counts patients out of
@@ -228,19 +245,19 @@ agrees; `mcnemar_exact_p` tests whether the two differ. These are single runs of
 each mode on short single-document reports and one annotator, so this describes
 the runs and does not show that one mode is better.
 
-{table(mode / "agreement_with_annotations.csv")}
+{csv_as_markdown(mode / "agreement_with_annotations.csv")}
 First 50 annotated patients only:
 
-{table(first50 / "agreement_with_annotations.csv")}
+{csv_as_markdown(first50 / "agreement_with_annotations.csv")}
 Patients whose outcome differs between the two modes:
 
-{table(mode / "patients_that_differ.csv")}
+{csv_as_markdown(mode / "patients_that_differ.csv")}
 ## 4. The patients with no answer ({mode.name}/no_answer_patients.csv, no_answer_cases/)
 `no_answer_cases/cases_across_runs.csv` follows the patients {', '.join(arguments.cases)}
 across every run: outcome, calls, rejected submissions, most common rejection code,
 cut-off replies, and OncoTrace's reason for having no answer.
 
-{table(mode / "no_answer_patients.csv")}
+{csv_as_markdown(mode / "no_answer_patients.csv")}
 `no_answer_cases/case_steps.csv` has one row per model call (tools asked for, reply
 size, finish reason, rejection codes that followed). The summary below has one row
 per patient and run. `calls_before_first_submit` counts calls that only looked at the
@@ -248,7 +265,7 @@ report; `cut_off_calls` are replies stopped by the token limit;
 `longest_same_rejection_streak` is the longest run of rejections with the same reason
 code in a row. No report text is in these tables.
 
-{table(out / "no_answer_cases" / "case_summary.csv")}
+{csv_as_markdown(out / "no_answer_cases" / "case_summary.csv")}
 """
 
 
