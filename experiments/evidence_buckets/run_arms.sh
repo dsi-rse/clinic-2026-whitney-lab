@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Run the baseline and evidence arms on OpenRouter, REPEATS times each.
 #
 # The two arms run side by side, so a change on the provider's side during the
@@ -13,7 +13,7 @@
 #     bash experiments/evidence_buckets/run_arms.sh
 # Optional: REPEATS (default 2), WORKERS (patients at once per arm, default 2),
 # DATE (default today).
-set -uo pipefail
+set -euo pipefail
 umask 027
 
 RUNS=${RUNS:?set RUNS to the folder that will hold the run folders}
@@ -42,7 +42,7 @@ run_arm() {
       --output "$out/rep$i" --workers "$WORKERS" > "$out/rep$i.log" 2>&1 || rc=$?
     say "$arm: repeat $i returned rc=$rc"
     "$PY" -m oncotrace.runner table --config "$CONFIGS/$arm.yaml" \
-      --output "$out/rep$i" > "$out/rep$i.table.log" 2>&1
+      --output "$out/rep$i" > "$out/rep$i.table.log" 2>&1 || true  # a failed table does not change rc
   done
   return "$rc"
 }

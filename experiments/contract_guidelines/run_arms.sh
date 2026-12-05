@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Run each contract arm REPEATS times on the 66 annotated patients, on OpenRouter.
 #
 # Runs go one at a time, alternating arms (old, unguided, guided, old, ...), so
@@ -13,7 +13,7 @@
 #     bash experiments/contract_guidelines/run_arms.sh
 # Optional: REPEATS (default 2), WORKERS (patients at once, default 5),
 # DATE (default today), ARMS (default: old unguided guided).
-set -uo pipefail
+set -euo pipefail
 umask 027
 
 RUNS=${RUNS:?set RUNS to the folder that will hold the run folders}

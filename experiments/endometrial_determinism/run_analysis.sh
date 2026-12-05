@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Remake every result table of this experiment from the shared run folders.
 #
 # Needs: RUNS (the folder that holds the run folders), ONCOTRACE_F99CEFD and

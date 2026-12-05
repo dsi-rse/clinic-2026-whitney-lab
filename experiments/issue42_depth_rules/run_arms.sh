@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Run the issue #42 extractions on OpenRouter, one new run folder per arm.
 #
 # Usage, from the clinic repo root (the key must be in the environment):

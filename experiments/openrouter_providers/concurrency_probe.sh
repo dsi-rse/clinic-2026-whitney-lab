@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # How many patients can run at once on wafer/us before OpenRouter refuses requests?
 #
 # Runs the 66 annotated patients once per level in LEVELS (patients at a time),
@@ -12,7 +12,7 @@
 #   RUNS=runs ONCOTRACE_REPO=~/oncotrace PYTHON=python \
 #     bash experiments/openrouter_providers/concurrency_probe.sh
 # Optional: LEVELS (default "10 20 40"), DATE (default today).
-set -uo pipefail
+set -euo pipefail
 umask 027
 
 RUNS=${RUNS:?set RUNS to the folder that will hold the run folders}
@@ -34,11 +34,12 @@ for level in $LEVELS; do
     exit 1
   fi
   say "level $level: start"
+  rc=0
   "$PY" -m oncotrace.runner extract --config "$CONFIG" --output "$out" \
-    --workers "$level" > "$out.log" 2>&1
-  rc=$?
-  refused=$(grep -c "request refused" "$out.log")
-  failed=$(grep -c "request failed" "$out.log")
+    --workers "$level" > "$out.log" 2>&1 || rc=$?
+  # grep -c exits 1 when it counts 0
+  refused=$(grep -c "request refused" "$out.log") || true
+  failed=$(grep -c "request failed" "$out.log") || true
   say "level $level: rc=$rc, requests refused and resent: $refused, patient restarts: $failed"
   if (( rc != 0 || failed > 0 )); then
     say "stopping: level $level had failures"
