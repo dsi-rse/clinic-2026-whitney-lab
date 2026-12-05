@@ -146,3 +146,11 @@ runs/
 
 # Personal agent instructions (keep the shared example)
 /agents.local.md
+
+# Personal research notes, kept out of the submission
+/reports/
+/research_notes/
+/presentation/
+
+# Claude Code worktrees
+.claude/worktrees/

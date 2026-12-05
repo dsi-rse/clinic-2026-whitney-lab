@@ -7,14 +7,9 @@ name = "oncotrace-bench"
 requires-python = ">=3.12"
 dynamic = ["version"]
 dependencies = [
-  # project packages
-  "numpy~=2.2",
   "pandas~=2.2",
-  
   "python-dotenv~=1.0.0",
   "pyyaml~=6.0",
-  "submitit~=1.4",
-  
 ]
 
 [dependency-groups]
@@ -26,8 +21,6 @@ dev = [
   "jupyterlab~=4.0.0",
   "ipykernel~=6.16",
 ]
-
-
 
 [tool.setuptools.packages.find]
 where = ["src"]
