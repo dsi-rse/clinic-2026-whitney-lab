@@ -17,7 +17,7 @@ itself (the extraction tool) is a separate repository; this one measures it.
 | Kaden Hyatt | [@Nedak23](https://github.com/Nedak23) | Student |
 | Helena Wu | [@nicebucket](https://github.com/nicebucket) | Student |
 | Yuxuan Gou | [@Xuanxuan-zi](https://github.com/Xuanxuan-zi) | Student |
-| Matthew Rossi | [@ross-i](https://github.com/ross-i) | Contributor |
+| Matthew Rossi | [@ross-i](https://github.com/ross-i) | TA |
 | Anna Woodard | [@annawoodard](https://github.com/annawoodard) | Mentor |
 | Mariam Hassan | [@marihassan](https://github.com/marihassan) | Earlier contributor |
 
@@ -26,13 +26,13 @@ annotations (see [docs/endometrial-data.md](docs/endometrial-data.md)).
 
 ## Prerequisites
 
-Some steps need access that a fresh clone does not give you. Ask the mentor for it.
+Some steps need access that a fresh clone does not give you:
 
 | What | Needed for | Without it |
 |---|---|---|
 | The OncoTrace repository, [dsi-rse/oncotrace](https://github.com/dsi-rse/oncotrace) (private) | Running extractions, and the analyses in `contract_guidelines`, `endometrial_agentic_vs_one_shot`, `endometrial_determinism`, `endometrial_failure_modes`, `evidence_buckets` and `evidence_following`, which import OncoTrace's code | Lint, tests and the other analyses still run |
 | A DSI cluster account in the `__oncotrace` group | The shared report store, model weights, GPU server and run folders under `/net/spaces/annawoodard/oncotrace/` | Rebuild the report store from public data with `scripts/endometrial_data/download.sh` |
-| An OpenRouter key, from the mentor | Running extractions without the cluster | Use the cluster |
+| An OpenRouter API key | Running extractions without the cluster | Use the cluster |
 
 ## Repository layout
 
@@ -341,8 +341,8 @@ shared drive and every result folder records them in `provenance.json`.
    readable by `__oncotrace`, and attaches to the lab's GLM-5.3-Flash server.
    If the cluster is unavailable, build the same data on your own machine with
    [local data](docs/local-data.md).
-   Update the input paths in older personal configs and obtain the active server's
-   endpoint/job details from the mentor. Follow [OncoTrace's running guide](https://github.com/dsi-rse/oncotrace/blob/main/docs/running.md)
+   Update the input paths in older personal configs and point them at the active
+   server's endpoint. Follow [OncoTrace's running guide](https://github.com/dsi-rse/oncotrace/blob/main/docs/running.md)
    for validation, running on the server's compute node, and producing outputs.
 4. Give your run its own output directory. Check progress against the roster;
    546 records can include unanswered cases. Start analysis while the run proceeds.
@@ -358,9 +358,9 @@ needed. The TCGA reports are public, so sending them there is allowed.
 
 1. Build the data once: `bash scripts/endometrial_data/download.sh`
    (see [local data](docs/local-data.md)).
-2. Your mentor sends you your own OpenRouter key. Copy `.env.example` to `.env`,
-   paste the key after `OPENROUTER_API_KEY=`, run `chmod 600 .env`, and delete
-   the message that carried the key. Never commit the key or post it anywhere.
+2. Copy `.env.example` to `.env`, paste your own OpenRouter key after
+   `OPENROUTER_API_KEY=`, and run `chmod 600 .env`. Never commit the key or post
+   it anywhere.
 3. Get an OncoTrace clone at its current `main` (it has to include the
    `endpoint` setting) and a Python environment with `httpx`, `pydantic` and
    `pyyaml`, as in OncoTrace's `envs/oncotrace-client.yml`.
