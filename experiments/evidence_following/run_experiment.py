@@ -27,10 +27,10 @@ import evidence_alignment
 import evidence_inventory
 import triage_no_answers
 
+from oncotrace_bench import settings
 from oncotrace_bench.provenance import build
 from oncotrace_bench.records import (
     ANNOTATIONS_DIR,
-    REPORTS_PATH,
     load_annotations,
     load_reports,
     load_run,
@@ -39,15 +39,27 @@ from oncotrace_bench.records import (
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
 
-# The runs behind the first results (oncotrace e901b3f, GLM-5.3-Flash).
-# Group-readable by __oncotrace; see the README if one will not open.
-RUNS = Path("/net/spaces/annawoodard/oncotrace/workspaces/khyatt/runs")
-ORIGINAL_RUN = RUNS / "2026-10-09_endometrial_glm53"
-CONTROL_RUNS = [RUNS / f"2026-10-13_issue8_s{i}_control" for i in (1, 2, 3)]
-EDIT_ARMS = {
-    "flip": RUNS / "2026-10-13_issue8_flip",
-    "reword": RUNS / "2026-10-13_issue8_reword",
-}
+
+def default_runs() -> dict:
+    """Return the runs behind the first results (oncotrace e901b3f, GLM-5.3-Flash).
+
+    They are in Kaden Hyatt's shared workspace, so set WORKSPACE_DIR to
+    /net/spaces/annawoodard/oncotrace/workspaces/khyatt (group-readable by
+    __oncotrace; see the README if one will not open).
+
+    Returns:
+        {"original": run, "controls": [run, ...], "arms": {name: run}}.
+    """
+    runs = settings.runs_dir()
+    return {
+        "original": runs / "2026-10-09_endometrial_glm53",
+        "controls": [runs / f"2026-10-13_issue8_s{i}_control" for i in (1, 2, 3)],
+        "arms": {
+            "flip": runs / "2026-10-13_issue8_flip",
+            "reword": runs / "2026-10-13_issue8_reword",
+        },
+    }
+
 
 README_TEMPLATE = """# Evidence-following results: {name}
 
@@ -82,15 +94,19 @@ def parse_arm(text: str) -> tuple[str, Path]:
 def parse_args() -> argparse.Namespace:
     """Read command-line options."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--original", type=Path, default=ORIGINAL_RUN)
-    parser.add_argument("--controls", type=Path, nargs="+", default=CONTROL_RUNS)
+    parser.add_argument(
+        "--original", type=Path, help="original run (default: see default_runs)"
+    )
+    parser.add_argument(
+        "--controls", type=Path, nargs="+", help="control reruns (default: the three)"
+    )
     parser.add_argument(
         "--arm",
         type=parse_arm,
         action="append",
         help="edit arm as NAME=RUN_DIR (repeat; default: the flip and reword runs)",
     )
-    parser.add_argument("--reports", type=Path, default=REPORTS_PATH)
+    parser.add_argument("--reports", type=Path, default=settings.reports_path())
     parser.add_argument("--annotations", type=Path, default=ANNOTATIONS_DIR)
     parser.add_argument(
         "--curated",
@@ -109,7 +125,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--results-dir", type=Path, default=EXPERIMENT_DIR / "results")
     args = parser.parse_args()
-    args.arms = dict(args.arm) if args.arm else EDIT_ARMS
+    if args.original is None or args.controls is None or not args.arm:
+        defaults = default_runs()
+        args.original = args.original or defaults["original"]
+        args.controls = args.controls or defaults["controls"]
+    args.arms = dict(args.arm) if args.arm else defaults["arms"]
     return args
 
 

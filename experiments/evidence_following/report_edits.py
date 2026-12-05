@@ -38,13 +38,10 @@ import json
 import shutil
 from pathlib import Path
 
-from oncotrace_bench.records import REPORTS_PATH, load_reports
+from oncotrace_bench import settings
+from oncotrace_bench.records import load_reports
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
-# Where the issue 8 specs and edited stores live. Group-readable, outside Git.
-SHARED_INPUTS = Path(
-    "/net/spaces/annawoodard/oncotrace/workspaces/khyatt/analysis/issue8/inputs"
-)
 
 
 def sha256(text: str) -> str:
@@ -189,7 +186,7 @@ def main() -> None:
     parser.add_argument("step", choices=["template", "apply"])
     parser.add_argument("--arm", choices=ARMS, required=True)
     parser.add_argument("--units", nargs="+", help="patients (template step)")
-    parser.add_argument("--reports", type=Path, default=REPORTS_PATH)
+    parser.add_argument("--reports", type=Path, default=settings.reports_path())
     parser.add_argument(
         "--inventory",
         type=Path,
@@ -198,10 +195,14 @@ def main() -> None:
     parser.add_argument(
         "--inputs",
         type=Path,
-        default=SHARED_INPUTS,
-        help="text-bearing specs and edited stores (outside Git)",
+        default=None,
+        help="text-bearing specs and edited stores, outside Git (default: "
+        "<WORKSPACE_DIR>/analysis/issue8/inputs; the originals are in "
+        "/net/spaces/annawoodard/oncotrace/workspaces/khyatt)",
     )
     args = parser.parse_args()
+    if args.inputs is None:
+        args.inputs = settings.workspace_dir() / "analysis" / "issue8" / "inputs"
 
     spec_path = args.inputs / f"edit_spec_{args.arm}.json"
     reports = load_reports(args.reports)

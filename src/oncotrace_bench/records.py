@@ -11,18 +11,22 @@ on the endometrial data can use it.
 import json
 from pathlib import Path
 
+from oncotrace_bench import settings
+
 REPO_ROOT = Path(__file__).parent.parent.parent
 
-# Read-only inputs for the endometrial study, readable by the __oncotrace group.
-REPORTS_PATH = Path(
-    "/net/spaces/annawoodard/oncotrace/data/endometrial/documents/"
-    "ucec_pathology_report.jsonl"
-)
 ANNOTATIONS_DIR = REPO_ROOT / "annotations" / "endo_myometrial_invasion"
 
 
-def load_reports(path: Path = REPORTS_PATH) -> dict[str, dict]:
-    """Return {unit: {"document": ..., "text": ...}} from a report store file."""
+def load_reports(path: Path | None = None) -> dict[str, dict]:
+    """Return {unit: {"document": ..., "text": ...}} from a report store file.
+
+    Args:
+        path: The report store (JSON Lines). Defaults to the endometrial store
+            under `DATA_DIR` (see `oncotrace_bench.settings`).
+    """
+    if path is None:
+        path = settings.reports_path()
     reports = {}
     with path.open() as f:
         for line in f:

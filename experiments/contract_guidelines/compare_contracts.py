@@ -31,12 +31,11 @@ from pathlib import Path
 
 import yaml
 
+from oncotrace_bench import provenance, settings, traceview_summary
+from oncotrace_bench.records import load_annotations
+
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
-sys.path.insert(0, str(REPO_ROOT / "src"))
-
-from oncotrace_bench import provenance, traceview_summary  # noqa: E402
-from oncotrace_bench.records import load_annotations  # noqa: E402
 
 ARMS = ("old", "unguided", "guided")
 CONTRACTS = {arm: EXPERIMENT_DIR / "contracts" / f"{arm}.yaml" for arm in ARMS}
@@ -46,9 +45,6 @@ SCORED_ROSTER = (
 EXAMPLE_ROSTER = EXPERIMENT_DIR / "inputs" / "example_reports.csv"
 KNOWN_GAPS = EXPERIMENT_DIR / "inputs" / "known_gaps.csv"
 GAP_SCORES = EXPERIMENT_DIR / "inputs" / "gap_scores.csv"
-REPORTS = (
-    REPO_ROOT / "data" / "endometrial" / "documents" / "ucec_pathology_report.jsonl"
-)
 # The two answers scored, by the name the annotations use.
 FIELDS = {"invasion": "myometrial_invasion", "depth": "myometrial_invasion_percent"}
 # Names OncoTrace itself puts in front of the model, so the instructions may use them.
@@ -159,7 +155,7 @@ def undefined_values(contract: dict, text: str) -> list[str]:
 def report_texts(units: set[str]) -> list[str]:
     """Report text for the given patients, kept in memory only."""
     texts = []
-    with REPORTS.open() as handle:
+    with settings.reports_path().open() as handle:
         for line in handle:
             record = json.loads(line)
             if record["unit"] in units:

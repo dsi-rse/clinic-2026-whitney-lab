@@ -36,8 +36,12 @@ def read_patients(path: Path) -> set[str]:
         return {row["unit"] for row in csv.DictReader(handle)}
 
 
-def main() -> None:
-    """Read the runs, write the tables."""
+def main(argv: list[str] | None = None) -> None:
+    """Read the runs, write the tables.
+
+    Args:
+        argv: Command-line arguments; None reads them from the command line.
+    """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
         "--run",
@@ -52,7 +56,7 @@ def main() -> None:
         help="CSV (column unit); keep only these patients in every run",
     )
     parser.add_argument("--out", type=Path, required=True)
-    arguments = parser.parse_args()
+    arguments = parser.parse_args(argv)
 
     keep = read_patients(arguments.patients) if arguments.patients else None
     runs = {}

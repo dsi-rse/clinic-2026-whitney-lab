@@ -92,22 +92,14 @@ from pathlib import Path
 # The cohort filter and the OCR filename contract have one owner, the page-level
 # builder, so a change to either happens in one place. The decode policy and the
 # grouping are this producer's own judgement and live here, which is precisely
-# the split the input format asks for.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_ucec_sources import (  # noqa: E402
+# the split the input format asks for. Python finds the sibling module because
+# it puts this script's own folder on the path when the script is run.
+from build_ucec_sources import (
     DATA,
     PAGE_NAME,
     cohort_release,
     read_cohort,
 )
-
-# oncotrace's own reader validates what this writes, so the producer proves its
-# output is readable instead of asserting it. Resolved the way the existing
-# check scripts resolve it: ONCOTRACE_REPO if set, else the working copy.
-sys.path.insert(
-    0, os.environ.get("ONCOTRACE_REPO", str(Path("~/oncotrace").expanduser()))
-)
-from oncotrace.records import SourceSpec, units  # noqa: E402
 
 #: The name citations refer to this store by. A task config declares the same
 #: name, and it is part of the provenance of every label, so it should not be
@@ -295,6 +287,26 @@ def read_roster(path: Path) -> set[str]:
         return {row["unit"].strip() for row in reader if row["unit"].strip()}
 
 
+def read_back_units(path: Path) -> set[str]:
+    """Read a written store back through OncoTrace's own reader.
+
+    OncoTrace's reader validates what this script writes, so the producer proves
+    its output is readable instead of asserting it. The clone is found the way
+    the other check scripts find it: `ONCOTRACE_REPO` if set, else `~/oncotrace`.
+
+    Args:
+        path: The store file just written.
+
+    Returns:
+        The patient barcodes ("units") the reader found in it.
+    """
+    repo = os.environ.get("ONCOTRACE_REPO") or str(Path("~/oncotrace").expanduser())
+    sys.path.insert(0, repo)
+    from oncotrace.records import SourceSpec, units
+
+    return set(units((SourceSpec(name=SOURCE_NAME, path=path),)))
+
+
 def main() -> int:
     """Run the script; return the process exit status."""
     args = parse_args()
@@ -321,7 +333,7 @@ def main() -> int:
     # and rejects anything the format forbids -- an unknown key, a padded
     # identifier, a repeated document, a carriage return -- naming the file and
     # line. It is the check that stands in for a test file.
-    found = set(units((SourceSpec(name=SOURCE_NAME, path=path),)))
+    found = read_back_units(path)
 
     documents_per_unit = Counter(unit for unit, _document in grouped)
     multi = sum(1 for count in documents_per_unit.values() if count > 1)

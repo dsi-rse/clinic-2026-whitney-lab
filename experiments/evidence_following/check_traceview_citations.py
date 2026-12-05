@@ -18,7 +18,8 @@ import re
 import urllib.request
 from pathlib import Path
 
-from oncotrace_bench.records import REPORTS_PATH, load_reports, load_run
+from oncotrace_bench import settings
+from oncotrace_bench.records import load_reports, load_run
 
 CITATION_GROUPS = [
     "depth_evidence",
@@ -33,7 +34,9 @@ PIECE = re.compile(
 )
 
 
-def get(url: str, token: str | None = None, body: dict | None = None) -> str:
+def fetch_viewer_page(
+    url: str, token: str | None = None, body: dict | None = None
+) -> str:
     """Fetch a page from the local viewer, as a POST when `body` is given."""
     data = None if body is None else json.dumps(body).encode()
     request = urllib.request.Request(url, data=data)  # noqa: S310 (localhost only)
@@ -51,7 +54,7 @@ def squash(text: str) -> str:
 
 def check_unit(base: str, run_name: str, record: dict, report: dict) -> dict:
     """Return per-group counts of citations found and missing on the unit page."""
-    page = get(f"{base}/unit?r={run_name}&u={record['unit']}")
+    page = fetch_viewer_page(f"{base}/unit?r={run_name}&u={record['unit']}")
     pieces = {group: [] for group in CITATION_GROUPS}
     for groups, text in PIECE.findall(page):
         for group in groups.split():
@@ -74,14 +77,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--port", type=int, default=8742)
     parser.add_argument("--run-dir", type=Path, required=True)
-    parser.add_argument("--reports", type=Path, default=REPORTS_PATH)
+    parser.add_argument("--reports", type=Path, default=settings.reports_path())
     parser.add_argument("--units", nargs="+", required=True)
     args = parser.parse_args()
 
     base = f"http://127.0.0.1:{args.port}"
     run_name = args.run_dir.name
-    token = re.search(r'const TOKEN = "([^"]+)"', get(base + "/")).group(1)
-    get(base + "/api/load", token, {"run": run_name})
+    token = re.search(r'const TOKEN = "([^"]+)"', fetch_viewer_page(base + "/")).group(
+        1
+    )
+    fetch_viewer_page(base + "/api/load", token, {"run": run_name})
 
     records = load_run(args.run_dir)
     reports = load_reports(args.reports)

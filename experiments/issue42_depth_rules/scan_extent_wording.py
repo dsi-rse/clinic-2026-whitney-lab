@@ -205,17 +205,21 @@ def main() -> None:
         )
     patients = pd.DataFrame(patient_rows).fillna("")
 
-    def count(mask: pd.Series) -> dict:
+    def count_patients(mask: pd.Series) -> dict:
+        """Count the patients a mask selects, all of them and the annotated ones."""
         return {
             "patients": int(mask.sum()),
             "annotated": int((mask & patients["annotated"]).sum()),
         }
 
     summary = pd.DataFrame(
-        [{"group_or_type": g, **count(patients["group"] == g)} for g in GROUPS]
-        + [{"group_or_type": k, **count(patients[k] != "")} for k in EXTENT_TYPES]
+        [{"group_or_type": g, **count_patients(patients["group"] == g)} for g in GROUPS]
         + [
-            {"group_or_type": k, **count(patients[k] != "")}
+            {"group_or_type": k, **count_patients(patients[k] != "")}
+            for k in EXTENT_TYPES
+        ]
+        + [
+            {"group_or_type": k, **count_patients(patients[k] != "")}
             for k in ("superficial_no_invasion_word", "superficial_with_invasion_word")
         ]
         + [

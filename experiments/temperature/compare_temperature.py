@@ -30,21 +30,13 @@ from pathlib import Path
 
 import pandas as pd
 
+from oncotrace_bench import settings
 from oncotrace_bench.provenance import build
 from oncotrace_bench.records import ANNOTATIONS_DIR, load_annotations, load_run
 
 EXPERIMENT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = EXPERIMENT_DIR.parent.parent
 
-# The runs behind the first results (oncotrace fc3dadc, GLM-5.3-Flash, job
-# 2236218). Group-readable by __oncotrace.
-RUNS = Path("/net/spaces/annawoodard/oncotrace/workspaces/khyatt/runs")
-DEFAULT_RUNS = {
-    "t0": RUNS / "2026-10-23_temperature_t0",
-    "t1_r1": RUNS / "2026-10-23_temperature_t1_r1",
-    "t1_r2": RUNS / "2026-10-23_temperature_t1_r2",
-    "t1_r3": RUNS / "2026-10-23_temperature_t1_r3",
-}
 BASELINE = "t0"
 
 FIELDS = ("myometrial_invasion", "myometrial_invasion_percent")
@@ -204,6 +196,22 @@ def compare_to_baseline(table: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(lines)
 
 
+def default_runs() -> dict[str, Path]:
+    """Return the runs behind the first results (oncotrace fc3dadc, GLM-5.3-Flash, job 2236218).
+
+    They are in Kaden Hyatt's shared workspace, so set WORKSPACE_DIR to
+    /net/spaces/annawoodard/oncotrace/workspaces/khyatt (group-readable by
+    __oncotrace), or pass the runs with --run.
+    """
+    runs = settings.runs_dir()
+    return {
+        "t0": runs / "2026-10-23_temperature_t0",
+        "t1_r1": runs / "2026-10-23_temperature_t1_r1",
+        "t1_r2": runs / "2026-10-23_temperature_t1_r2",
+        "t1_r3": runs / "2026-10-23_temperature_t1_r3",
+    }
+
+
 def parse_args() -> argparse.Namespace:
     """Read the command line; default to the runs behind the first results."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -226,7 +234,7 @@ def parse_args() -> argparse.Namespace:
             for label, folder in (item.split("=", 1) for item in args.run)
         }
     else:
-        args.runs = DEFAULT_RUNS
+        args.runs = default_runs()
     return args
 
 
